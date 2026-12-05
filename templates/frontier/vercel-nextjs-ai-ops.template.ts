@@ -143,7 +143,16 @@ export async function handleVercelAiOpsPost(
     });
   }
 
-  const requestedCostUsd = typeof body.estimated_cost_usd === 'number' ? body.estimated_cost_usd : 0;
+  let requestedCostUsd = 0;
+  if (body.estimated_cost_usd !== undefined) {
+    if (typeof body.estimated_cost_usd !== 'number' || !Number.isFinite(body.estimated_cost_usd) || body.estimated_cost_usd < 0) {
+      return new Response(
+        JSON.stringify({ ok: false, error: 'invalid_estimated_cost_usd', execution_enabled: false }),
+        { status: 400, headers },
+      );
+    }
+    requestedCostUsd = body.estimated_cost_usd;
+  }
   if (requestedCostUsd > costCeilingUsd) {
     return new Response(
       JSON.stringify({

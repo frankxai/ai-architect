@@ -143,6 +143,20 @@ test('composio template enforces env-only auth, read-only default, human gates, 
     assert.equal(blocked.execution_enabled, false);
   }
 
+  // Missing STARLIGHT_HUMAN_APPROVAL_SECRET must fail closed even with caller-supplied grant
+  const failClosedNoSecret = await routeComposioAction(
+    {
+      action: 'GITHUB_MERGE_PULL_REQUEST',
+      actor: 'agent-b',
+      execution_enabled: true,
+      humanApproval: { approved: true, approverId: 'frank', approvalToken: 'arbitrary-token' },
+    },
+    { env: { COMPOSIO_API_KEY: 'test-key-from-env', EXECUTION_ENABLED: 'true' } },
+  );
+  assert.equal(failClosedNoSecret.ok, false);
+  assert.equal(failClosedNoSecret.httpStatus, 403);
+  assert.equal(failClosedNoSecret.execution_enabled, false);
+
   // Unknown tool denied
   const unknown = await routeComposioAction(
     { action: 'UNKNOWN_DANGEROUS_TOOL', actor: 'agent-b' },
@@ -258,6 +272,17 @@ test('vercel nextjs ai ops template enforces fail-closed token, cost ceiling hea
   assert.equal(res200.headers.get('X-Starlight-Execution-Mode'), 'dry_run');
   assert.equal(res200.headers.get('X-Content-Type-Options'), 'nosniff');
   assert.equal(res200.headers.get('X-Frame-Options'), 'DENY');
+
+  // Negative or non-finite estimated_cost_usd fails closed with 400
+  const resNegCost = await handleVercelAiOpsPost(
+    new Request('https://app.example.invalid/api/ai-ops', {
+      method: 'POST',
+      headers: { authorization: 'Bearer op-secret' },
+      body: JSON.stringify({ action: 'classify', estimated_cost_usd: -1 }),
+    }),
+    { env: { STARLIGHT_OPERATOR_TOKEN: 'op-secret' } },
+  );
+  assert.equal(resNegCost.status, 400);
   assert.equal(res200.headers.get('Cache-Control'), 'no-store');
   const receipt = await res200.json();
   assert.equal(receipt.execution_enabled, false);

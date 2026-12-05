@@ -131,11 +131,12 @@ export function hasValidHumanApproval(
   if (typeof grant.approverId !== 'string' || grant.approverId.trim().length === 0) return false;
   if (typeof grant.approvalToken !== 'string' || grant.approvalToken.trim().length === 0) return false;
 
+  // Fail closed: human-gated operations require STARLIGHT_HUMAN_APPROVAL_SECRET to be configured in env.
   const expectedSecret = env.STARLIGHT_HUMAN_APPROVAL_SECRET;
-  if (typeof expectedSecret === 'string' && expectedSecret.trim().length > 0) {
-    return safeEqual(grant.approvalToken.trim(), expectedSecret.trim());
+  if (typeof expectedSecret !== 'string' || expectedSecret.trim().length === 0) {
+    return false;
   }
-  return true;
+  return safeEqual(grant.approvalToken.trim(), expectedSecret.trim());
 }
 
 export async function routeComposioAction(
