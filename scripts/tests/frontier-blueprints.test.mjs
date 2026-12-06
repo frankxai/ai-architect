@@ -42,6 +42,8 @@ const DELIVERABLE_FILES = [
   'templates/frontier/cloudflare-workers-agent-edge.template.ts',
   'templates/frontier/wrangler.template.jsonc',
   'templates/frontier/vercel-nextjs-ai-ops.template.ts',
+  'templates/frontier/starlight-builder-starter.template.json',
+  'templates/frontier/promptfoo-learning-gate.yaml',
   'templates/frontier/README.md',
   'scripts/generate-repo-brief.mjs',
   'schemas/repo-intelligence-card.v1.schema.json',
@@ -440,4 +442,16 @@ test('zero secret patterns or $<digit> tokens appear in deliverable markdown/cod
       assert.equal(/\$\d/.test(content), false, `Found $<digit> token in ${rel}`);
     }
   }
+});
+
+test('starlight builder starter & promptfoo learning gate parse cleanly with fail-closed gates', () => {
+  const starter = JSON.parse(readFileSync(path.join(repoRoot, 'templates/frontier/starlight-builder-starter.template.json'), 'utf8'));
+  assert.equal(starter.execution_enabled, false);
+  assert.equal(starter.checkout_live, false);
+  assert.ok(Array.isArray(starter.required_env_vars) && starter.required_env_vars.includes('STARLIGHT_HUMAN_APPROVAL_SECRET'));
+  assert.ok(starter.human_gates.includes('spend_or_billing'));
+
+  const pfRaw = readFileSync(path.join(repoRoot, 'templates/frontier/promptfoo-learning-gate.yaml'), 'utf8');
+  assert.match(pfRaw, /cloudflare-workers-ai:@cf\/openai\/gpt-oss-120b/);
+  assert.match(pfRaw, /not-contains/);
 });
