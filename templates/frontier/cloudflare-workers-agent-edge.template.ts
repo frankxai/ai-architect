@@ -1,6 +1,41 @@
 import { timingSafeEqual } from 'node:crypto';
 
 export const MAX_PAYLOAD_BYTES = 8192;
+
+/**
+ * Content-Length can be absent or untrue, so read the stream and give up the moment it passes the
+ * limit. `request.text()` buffers the whole body first, which let a large request exhaust the
+ * runtime's memory before the 413 could be produced.
+ */
+async function readBoundedBody(
+  request: Request,
+  limit: number,
+): Promise<{ ok: true; text: string } | { ok: false; receivedBytes?: number }> {
+  const declared = Number(request.headers.get('content-length') ?? '');
+  if (Number.isFinite(declared) && declared > limit) return { ok: false, receivedBytes: declared };
+  if (!request.body) return { ok: true, text: '' };
+
+  const reader = request.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    total += value.byteLength;
+    if (total > limit) {
+      await reader.cancel().catch(() => undefined);
+      return { ok: false };
+    }
+    chunks.push(value);
+  }
+  const merged = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) {
+    merged.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return { ok: true, text: new TextDecoder().decode(merged) };
+}
 export const DEFAULT_EXECUTION_ENABLED = 'false';
 
 export const SECURITY_HEADERS: Readonly<Record<string, string>> = {
@@ -97,17 +132,17 @@ export async function handleEdgeRequest(request: Request, env: CloudflareAgentEd
     }
   }
 
-  const rawBody = await request.text();
-  const actualBytes = new TextEncoder().encode(rawBody).byteLength;
-  if (actualBytes > MAX_PAYLOAD_BYTES) {
+  const bounded = await readBoundedBody(request, MAX_PAYLOAD_BYTES);
+  if (!bounded.ok) {
     return jsonResponse(413, {
       ok: false,
       error: 'payload_too_large',
       max_bytes: MAX_PAYLOAD_BYTES,
-      received_bytes: actualBytes,
+      ...(bounded.receivedBytes === undefined ? {} : { received_bytes: bounded.receivedBytes }),
       execution_enabled: false,
     });
   }
+  const rawBody = bounded.text;
 
   let parsed: Record<string, unknown>;
   try {
