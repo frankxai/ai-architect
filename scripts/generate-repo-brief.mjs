@@ -56,7 +56,28 @@ function readRegularJsonIfSafe(filePath) {
   }
 }
 
-function listTopLevelEntries(dirPath, stats) {
+/**
+ * lstat on the final component is not enough: `.github` can itself be a symlink to a directory
+ * outside the checkout, and the bounded scanner would still inventory files through it while
+ * reporting symlinks_followed: false. Every component below the root is checked.
+ */
+function hasSymlinkedAncestor(rootDir, targetPath) {
+  const rel = path.relative(rootDir, targetPath);
+  if (!rel || rel.startsWith('..') || path.isAbsolute(rel)) return true;
+  let current = rootDir;
+  for (const part of rel.split(path.sep)) {
+    current = path.join(current, part);
+    const st = safeLstat(current);
+    if (!st || st.isSymbolicLink()) return true;
+  }
+  return false;
+}
+
+function listTopLevelEntries(dirPath, stats, rootDir) {
+  if (rootDir && hasSymlinkedAncestor(rootDir, dirPath)) {
+    stats.skippedSymlinks += 1;
+    return [];
+  }
   const st = safeLstat(dirPath);
   if (!st || st.isSymbolicLink() || !st.isDirectory()) return [];
   const entries = readdirSync(dirPath, { withFileTypes: true });
@@ -172,12 +193,12 @@ export function generateRepoBrief(repoPath = '.') {
   const pluginStat = safeLstat(path.join(resolvedRoot, '.claude-plugin', 'plugin.json'));
 
   const workflowsDir = path.join(resolvedRoot, '.github', 'workflows');
-  const workflows = listTopLevelEntries(workflowsDir, scan.stats)
+  const workflows = listTopLevelEntries(workflowsDir, scan.stats, resolvedRoot)
     .filter((f) => f.endsWith('.yml') || f.endsWith('.yaml'))
     .map((f) => `.github/workflows/${f}`);
 
-  const skills = listTopLevelEntries(path.join(resolvedRoot, 'skills'), scan.stats);
-  const templates = listTopLevelEntries(path.join(resolvedRoot, 'templates'), scan.stats);
+  const skills = listTopLevelEntries(path.join(resolvedRoot, 'skills'), scan.stats, resolvedRoot);
+  const templates = listTopLevelEntries(path.join(resolvedRoot, 'templates'), scan.stats, resolvedRoot);
 
   const baseCard = {
     schema: SCHEMA_ID,
