@@ -1,0 +1,180 @@
+{
+  "name": "Starlight Autonomous PR Ops (Gated Dry-Run Blueprint)",
+  "active": false,
+  "nodes": [
+    {
+      "id": "trigger-manual",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [120, 160],
+      "parameters": {}
+    },
+    {
+      "id": "trigger-webhook",
+      "name": "Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [120, 340],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "starlight-pr-ops",
+        "responseMode": "lastNode",
+        "options": {}
+      }
+    },
+    {
+      "id": "gate-hmac",
+      "name": "HMAC Header Gate",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [380, 250],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const crypto = require('crypto');\nconst secret = process.env.STARLIGHT_WEBHOOK_HMAC_SECRET || '';\nif (!secret) {\n  return { json: { gate_status: 'blocked_missing_secret', http_status: 503, execution_enabled: false } };\n}\nconst headers = $input.item.json.headers || {};\nconst sig = String(headers['x-starlight-signature'] || '');\nconst body = JSON.stringify($input.item.json.body || $input.item.json || {});\nconst expected = 'sha256=' + crypto.createHmac('sha256', secret).update(body).digest('hex');\nconst valid = sig.length === expected.length && crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(expected));\nif (!valid) {\n  return { json: { gate_status: 'blocked_invalid_hmac', http_status: 401, execution_enabled: false } };\n}\nreturn { json: { ...$input.item.json, hmac_verified: true, execution_enabled: false } };"
+      }
+    },
+    {
+      "id": "classify-paths",
+      "name": "Protected-Path Classifier",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [640, 250],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const item = $input.item.json;\n// Webhook runs arrive as an envelope, and the HMAC node verifies item.body. The classifier has to\n// read the same object: off the envelope there is no changed_files, so protected paths went\n// undetected and an approved request still reported human_approved: false.\nconst payload = item.body && typeof item.body === 'object' ? item.body : item;\nif (payload.gate_status && item.gate_status.startsWith('blocked_')) {\n  return { json: { ...item, protected_path_hit: true, human_approved: false } };\n}\nconst files = Array.isArray(payload.changed_files) ? payload.changed_files : [];\nconst protectedPatterns = [/^\\.github\\/workflows\\//, /^package(-lock)?\\.json$/, /auth|billing|checkout|pricing|dns|legal/i];\nconst matched = files.filter((f) => protectedPatterns.some((re) => re.test(String(f))));\nreturn {\n  json: {\n    ...item,\n    protected_paths: matched,\n    protected_path_hit: matched.length > 0,\n    human_approved: payload.human_approved === true && matched.length === 0 ? true : payload.human_approved === true && Boolean(payload.approver_id),\n    execution_enabled: false\n  }\n};"
+      }
+    },
+    {
+      "id": "if-human-approved",
+      "name": "IF Human-Approved Gate",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [900, 250],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-hmac",
+              "leftValue": "={{ $json.hmac_verified }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "cond-human",
+              "leftValue": "={{ $json.human_approved }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "receipt-output",
+      "name": "Receipt Output",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1160, 160],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const item = $input.item.json;\nreturn {\n  json: {\n    schema: 'starlight.frontier.n8n-pr-ops-receipt.v1',\n    status: 'approved_dry_run',\n    execution_enabled: false,\n    protected_path_hit: Boolean(item.protected_path_hit),\n    protected_paths: item.protected_paths || [],\n    hmac_verified: Boolean(item.hmac_verified),\n    human_approved: Boolean(item.human_approved),\n    recorded_at: new Date().toISOString()\n  }\n};"
+      }
+    },
+    {
+      "id": "receipt-blocked",
+      "name": "Blocked Receipt Output",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1160, 340],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const item = $input.item.json;\nreturn {\n  json: {\n    schema: 'starlight.frontier.n8n-pr-ops-receipt.v1',\n    status: item.gate_status || 'blocked_human_approval_required',\n    execution_enabled: false,\n    protected_path_hit: Boolean(item.protected_path_hit),\n    protected_paths: item.protected_paths || [],\n    hmac_verified: Boolean(item.hmac_verified),\n    human_approved: false,\n    recorded_at: new Date().toISOString()\n  }\n};"
+      }
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "HMAC Header Gate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook Trigger": {
+      "main": [
+        [
+          {
+            "node": "HMAC Header Gate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HMAC Header Gate": {
+      "main": [
+        [
+          {
+            "node": "Protected-Path Classifier",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Protected-Path Classifier": {
+      "main": [
+        [
+          {
+            "node": "IF Human-Approved Gate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF Human-Approved Gate": {
+      "main": [
+        [
+          {
+            "node": "Receipt Output",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Blocked Receipt Output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "tags": [],
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

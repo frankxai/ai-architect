@@ -1,0 +1,36 @@
+{
+  "schema": "starlight.builder-starter.v1",
+  "version": "1.0.0",
+  "execution_enabled": false,
+  "checkout_live": false,
+  "license": "Apache-2.0",
+  "stack": {
+    "edge_runtime": "cloudflare/agents (MIT)",
+    "routing_kernel": "Starlight Operation Vega (7 policies, free-only default)",
+    "tool_router": "ComposioHQ/composio (MIT)",
+    "observability": "langfuse/langfuse OTLP core (MIT, /ee excluded)",
+    "eval_ci": "promptfoo/promptfoo (MIT)",
+    "sandbox": "e2b-dev/E2B (Apache-2.0)",
+    "discovery": "https://starlight-frontier.pages.dev/.well-known/mcp/server.json"
+  },
+  "required_env_vars": [
+    "CLOUDFLARE_ACCOUNT_ID",
+    "CLOUDFLARE_API_TOKEN",
+    "COMPOSIO_API_KEY",
+    "LANGFUSE_PUBLIC_KEY",
+    "E2B_API_KEY",
+    "STARLIGHT_HUMAN_APPROVAL_SECRET"
+  ],
+  "human_gates": [
+    "spend_or_billing",
+    "pricing_changes",
+    "credentials_or_secrets",
+    "github_merge",
+    "external_publish"
+  ],
+  "quickstart": [
+    "npx skills add frankxai/skills",
+    "node scripts/generate-repo-brief.mjs --repo . --format markdown",
+    "npx promptfoo eval -c templates/frontier/promptfoo-learning-gate.yaml"
+  ]
+}

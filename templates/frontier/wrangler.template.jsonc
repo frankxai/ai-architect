@@ -1,0 +1,19 @@
+{
+  // Copy to wrangler.jsonc in your Cloudflare Worker project.
+  // Never commit secrets here; set STARLIGHT_OPERATOR_TOKEN with:
+  //   npx wrangler secret put STARLIGHT_OPERATOR_TOKEN
+  "name": "starlight-agent-edge-gateway",
+  "main": "cloudflare-workers-agent-edge.template.ts",
+  "compatibility_date": "2026-10-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true
+  },
+  "ai": {
+    "binding": "AI"
+  },
+  "vars": {
+    "EXECUTION_ENABLED": "false",
+    "AI_MODEL": "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+  }
+}

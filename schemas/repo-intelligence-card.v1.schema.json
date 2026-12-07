@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://starlight.local/schemas/repo-intelligence-card.v1.schema.json",
+  "title": "Starlight Repo Intelligence Card v1",
+  "description": "Deterministic, read-only Turn-0 repository intelligence summary.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "repo_name",
+    "package",
+    "agent_instructions",
+    "workflows",
+    "deployment_configs",
+    "surfaces",
+    "protected_paths",
+    "security_invariants",
+    "card_sha256"
+  ],
+  "properties": {
+    "schema": {
+      "const": "starlight.repo-intelligence-card.v1"
+    },
+    "repo_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "package": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "present",
+        "name",
+        "version",
+        "type",
+        "scripts",
+        "dependencies",
+        "dev_dependencies",
+        "test_commands"
+      ],
+      "properties": {
+        "present": { "type": "boolean" },
+        "name": { "type": ["string", "null"] },
+        "version": { "type": ["string", "null"] },
+        "type": { "type": ["string", "null"] },
+        "scripts": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        },
+        "dependencies": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "dev_dependencies": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "test_commands": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["script", "command"],
+            "properties": {
+              "script": { "type": "string" },
+              "command": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "agent_instructions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["agents_md", "claude_md", "claude_plugin"],
+      "properties": {
+        "agents_md": { "type": "boolean" },
+        "claude_md": { "type": "boolean" },
+        "claude_plugin": { "type": "boolean" }
+      }
+    },
+    "workflows": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "deployment_configs": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "surfaces": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["skills", "templates"],
+      "properties": {
+        "skills": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "templates": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "protected_paths": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "security_invariants": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["symlinks_followed", "env_files_read", "read_only", "skipped_symlinks", "skipped_secret_files"],
+      "properties": {
+        "symlinks_followed": { "const": false },
+        "env_files_read": { "const": false },
+        "read_only": { "const": true },
+        "skipped_symlinks": { "type": "integer", "minimum": 0 },
+        "skipped_secret_files": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "card_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  }
+}
