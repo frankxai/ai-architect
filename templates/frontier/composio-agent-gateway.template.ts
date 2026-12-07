@@ -197,7 +197,12 @@ export async function routeComposioAction(
     };
   }
 
-  const policy = TOOL_POLICY[request.action];
+  // Own property only. `toString`, `constructor` and `__proto__` resolve through the prototype
+  // chain, so a plain index made them look allowlisted; with live execution on they also skipped the
+  // human gate and reached executeTool with an undefined action.
+  const policy = Object.prototype.hasOwnProperty.call(TOOL_POLICY, request.action)
+    ? TOOL_POLICY[request.action]
+    : undefined;
   if (!policy) {
     return {
       schema: 'starlight.frontier.composio-receipt.v1',
