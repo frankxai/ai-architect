@@ -1,0 +1,52 @@
+{
+  "intake": {
+    "job": "Help one person find and summarise notes across their files",
+    "harm": {
+      "who": "the user",
+      "severity": "low"
+    },
+    "side_effects": "none",
+    "runs_per_month": 400,
+    "input_tokens_per_run": 6000,
+    "output_tokens_per_run": 800,
+    "tokens_measured_on": "single_call",
+    "steps_known": false,
+    "rules_expressible_in_code": false,
+    "parallel_subtasks": 0,
+    "knowledge_pages": 0,
+    "knowledge_change": "daily",
+    "latency": "interactive",
+    "data_sensitivity": "internal",
+    "residency": "any",
+    "zero_retention_required": false,
+    "team_skills": "scripting",
+    "existing_cloud": "none",
+    "external_systems": 1,
+    "budget_per_month_usd": null,
+    "value_per_accepted_usd": null,
+    "labelled_examples": 5,
+    "reads_outsider_content": false,
+    "acceptance_rate": null,
+    "review_minutes_per_run": null,
+    "review_cost_per_hour_usd": null
+  },
+  "expected": {
+    "shape": "one agent with tools",
+    "model": "claude-opus-5-6",
+    "gates": [],
+    "context": "prompt only",
+    "harness": "Claude Agent SDK"
+  },
+  "why": [
+    {
+      "expect": "one agent with tools",
+      "evidenceId": "E04",
+      "reason": "The number of steps cannot be predicted."
+    },
+    {
+      "expect": "Claude Agent SDK",
+      "evidenceId": "E22",
+      "reason": "Someone is waiting, so the loop runs in a process you operate."
+    }
+  ]
+}

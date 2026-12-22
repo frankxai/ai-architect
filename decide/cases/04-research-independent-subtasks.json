@@ -1,0 +1,51 @@
+{
+  "intake": {
+    "job": "Research each new market across five independent angles and write a memo",
+    "harm": {
+      "who": "the strategy team",
+      "severity": "low"
+    },
+    "side_effects": "none",
+    "runs_per_month": 200,
+    "input_tokens_per_run": 20000,
+    "output_tokens_per_run": 3000,
+    "tokens_measured_on": "single_call",
+    "steps_known": false,
+    "rules_expressible_in_code": false,
+    "parallel_subtasks": 5,
+    "knowledge_pages": 0,
+    "knowledge_change": "daily",
+    "latency": "minutes",
+    "data_sensitivity": "public",
+    "residency": "any",
+    "zero_retention_required": false,
+    "team_skills": "software",
+    "existing_cloud": "cloudflare",
+    "external_systems": 1,
+    "budget_per_month_usd": null,
+    "value_per_accepted_usd": 50,
+    "labelled_examples": 20,
+    "reads_outsider_content": false,
+    "acceptance_rate": 0.7,
+    "review_minutes_per_run": 5,
+    "review_cost_per_hour_usd": 60
+  },
+  "expected": {
+    "shape": "agent team",
+    "model": "claude-opus-5-6",
+    "economics": "pays for itself",
+    "gates": []
+  },
+  "why": [
+    {
+      "expect": "agent team",
+      "evidenceId": "E10",
+      "reason": "Several independent directions at once."
+    },
+    {
+      "expect": "pays for itself",
+      "evidenceId": "E09",
+      "reason": "A team is only worth it when the value of the task covers the extra tokens."
+    }
+  ]
+}

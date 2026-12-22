@@ -26,6 +26,10 @@ ask which goal is current. Do not silently re-frame a system that is already hal
 
 If `$ARGUMENTS` is empty and no `architecture.json` exists, stop: there is nothing to frame.
 
+If the customer has not chosen a shape yet, a rule-based first pass is available: the `decision_brief`
+MCP tool, or `node "${CLAUDE_PLUGIN_ROOT}/decide/cli.mjs" intake.json`. Its choices are starting
+points, not evidence for any gate.
+
 ## Step 3 — dispatch the stage agent
 
 Dispatch `discovery-analyst` using the Agent tool (`Task` in some harnesses) with `subagent_type`

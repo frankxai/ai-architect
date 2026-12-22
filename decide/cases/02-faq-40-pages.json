@@ -1,0 +1,57 @@
+{
+  "intake": {
+    "job": "Answer staff questions from our 40-page employee handbook",
+    "harm": {
+      "who": "staff",
+      "severity": "low"
+    },
+    "side_effects": "none",
+    "runs_per_month": 3000,
+    "input_tokens_per_run": 30000,
+    "output_tokens_per_run": 400,
+    "tokens_measured_on": "single_call",
+    "steps_known": true,
+    "rules_expressible_in_code": false,
+    "parallel_subtasks": 0,
+    "knowledge_pages": 40,
+    "knowledge_change": "monthly",
+    "latency": "interactive",
+    "data_sensitivity": "internal",
+    "residency": "any",
+    "zero_retention_required": false,
+    "team_skills": "software",
+    "existing_cloud": "vercel",
+    "external_systems": 0,
+    "budget_per_month_usd": null,
+    "value_per_accepted_usd": null,
+    "labelled_examples": 30,
+    "reads_outsider_content": false,
+    "acceptance_rate": null,
+    "review_minutes_per_run": null,
+    "review_cost_per_hour_usd": null
+  },
+  "expected": {
+    "shape": "single model call",
+    "model": "claude-haiku-5-5",
+    "context": "whole knowledge base in the prompt",
+    "tools": "none",
+    "gates": []
+  },
+  "why": [
+    {
+      "expect": "single model call",
+      "evidenceId": "E03",
+      "reason": "One call with the right context is usually enough."
+    },
+    {
+      "expect": "whole knowledge base in the prompt",
+      "evidenceId": "E12",
+      "reason": "40 pages is far below the about 500 page line, so no vector database."
+    },
+    {
+      "expect": "claude-haiku-5-5",
+      "evidenceId": "E25",
+      "reason": "High volume, latency sensitive, low harm."
+    }
+  ]
+}

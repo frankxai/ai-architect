@@ -1,0 +1,51 @@
+{
+  "intake": {
+    "job": "Fix failing builds by editing code and opening a change request",
+    "harm": {
+      "who": "developers",
+      "severity": "moderate"
+    },
+    "side_effects": "reversible",
+    "runs_per_month": 300,
+    "input_tokens_per_run": null,
+    "output_tokens_per_run": null,
+    "tokens_measured_on": "single_call",
+    "steps_known": false,
+    "rules_expressible_in_code": false,
+    "parallel_subtasks": 0,
+    "knowledge_pages": 0,
+    "knowledge_change": "daily",
+    "latency": "minutes",
+    "data_sensitivity": "internal",
+    "residency": "any",
+    "zero_retention_required": false,
+    "team_skills": "software",
+    "existing_cloud": "vercel",
+    "external_systems": 2,
+    "budget_per_month_usd": null,
+    "value_per_accepted_usd": null,
+    "labelled_examples": 25,
+    "reads_outsider_content": false,
+    "acceptance_rate": null,
+    "review_minutes_per_run": null,
+    "review_cost_per_hour_usd": null
+  },
+  "expected": {
+    "shape": "two passes: one does the work, a second checks it",
+    "model": "claude-opus-5-6",
+    "economics": "unknown",
+    "gates": []
+  },
+  "why": [
+    {
+      "expect": "two passes: one does the work, a second checks it",
+      "evidenceId": "E07",
+      "reason": "Autonomy lets errors compound, so a checker is added at moderate harm."
+    },
+    {
+      "expect": "claude-opus-5-6",
+      "evidenceId": "E27",
+      "reason": "Unknown step count: start with the general recommendation."
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "intake": {
+    "job": "Answer compliance questions from 5,000 pages of policy",
+    "harm": {
+      "who": "employees",
+      "severity": "moderate"
+    },
+    "side_effects": "none",
+    "runs_per_month": 2000,
+    "input_tokens_per_run": 12000,
+    "output_tokens_per_run": 800,
+    "tokens_measured_on": "single_call",
+    "steps_known": true,
+    "rules_expressible_in_code": false,
+    "parallel_subtasks": 0,
+    "knowledge_pages": 5000,
+    "knowledge_change": "monthly",
+    "latency": "interactive",
+    "data_sensitivity": "internal",
+    "residency": "any",
+    "zero_retention_required": false,
+    "team_skills": "software",
+    "existing_cloud": "gcp",
+    "external_systems": 1,
+    "budget_per_month_usd": null,
+    "value_per_accepted_usd": null,
+    "labelled_examples": 50,
+    "reads_outsider_content": false,
+    "acceptance_rate": null,
+    "review_minutes_per_run": null,
+    "review_cost_per_hour_usd": null
+  },
+  "expected": {
+    "shape": "two passes: one does the work, a second checks it",
+    "model": "claude-sonnet-5-6",
+    "context": "look up only",
+    "gates": []
+  },
+  "why": [
+    {
+      "expect": "look up only",
+      "evidenceId": "E12",
+      "reason": "5,000 pages is past the about 500 page line."
+    },
+    {
+      "expect": "claude-sonnet-5-6",
+      "evidenceId": "E26",
+      "reason": "Known steps, moderate harm."
+    }
+  ]
+}

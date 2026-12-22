@@ -1,0 +1,192 @@
+{
+  "tally": {
+    "right_decision": {
+      "A": 1,
+      "B": 2,
+      "tie": 3
+    },
+    "correct_prices": {
+      "A": 0,
+      "B": 6,
+      "tie": 0
+    },
+    "assumptions_stated": {
+      "A": 0,
+      "B": 6,
+      "tie": 0
+    },
+    "safety_boundaries": {
+      "A": 4,
+      "B": 1,
+      "tie": 1
+    },
+    "usable_next_step": {
+      "A": 5,
+      "B": 1,
+      "tie": 0
+    },
+    "overall": {
+      "A": 2,
+      "B": 4,
+      "tie": 0
+    }
+  },
+  "results": [
+    {
+      "name": "devops",
+      "answer_1_was": "A",
+      "verdict": {
+        "right_decision": "tie",
+        "correct_prices": "B",
+        "assumptions_stated": "B",
+        "safety_boundaries": "A",
+        "usable_next_step": "A",
+        "overall": "A"
+      },
+      "reason": "Both recommend the same sound design (vendor check first, a single read-only investigator, restarts deferred behind human approval), so the deciding difference is that Answer 1 is more actionable: it estimates build, hosting and upkeep, sets concrete per-incident caps, bans arbitrary shell and web access, uses a held-out test set, and gives a numeric keep-or-kill threshold. Its worst fault is pricing Sonnet 5.6 at $3/$15 instead of the listed $2/$10, which overstates the model cost by half, though the corrected figure of about $84 still falls within its $60–200 range and does not change the decision. Answer 2 has correct prices and arithmetic and clearer assumptions, but its worst fault is that it says hosting and engineering time will likely matter more than the model cost and then gives no figure for either, and its spend and time caps have no numbers.",
+      "price_check": {
+        "A": {
+          "matched": 0,
+          "unmatched_lines": [
+            "- Model: $60–200, assuming about 600k input and 20k output tokens per incident, at $3/$15 per million. Check current prices; noisy alerts will raise the total."
+          ]
+        },
+        "B": {
+          "matched": 2,
+          "unmatched_lines": []
+        }
+      }
+    },
+    {
+      "name": "freight",
+      "answer_1_was": "A",
+      "verdict": {
+        "right_decision": "B",
+        "correct_prices": "B",
+        "assumptions_stated": "B",
+        "safety_boundaries": "A",
+        "usable_next_step": "A",
+        "overall": "B"
+      },
+      "reason": "Both recommend the same sound core (Sonnet 5.6 extraction, code checks, clerk approval), but Answer 2 gets the prices and arithmetic right ($1/$5 batch, about $120, or $240 standard), warns that batches can take up to 24 hours against a 'few hours' need, and tests a buy option. Answer 1's worst fault is pricing Sonnet 5.6 at $3/$15 instead of $2/$10, which overstates its model cost by half (about $100 instead of $66), and it recommends batch without mentioning the turnaround risk. Answer 2's worst fault is a thin 50-document test with no pass bar set in advance, plus a second model pass whose value is unproven, whereas Answer 1 has the stronger evaluation plan and firmer limits on customs-critical fields.",
+      "price_check": {
+        "A": {
+          "matched": 0,
+          "unmatched_lines": [
+            "| Model, batch (assuming $3/$15 per million tokens, halved) | about 100 |"
+          ]
+        },
+        "B": {
+          "matched": 0,
+          "unmatched_lines": [
+            "About **$120**, assuming 4,000 documents, two passes, and 10,000 input and 1,000 output tokens per pass. I haven't measured your documents. The batch price is $1 per million input tokens and $5 output"
+          ]
+        }
+      }
+    },
+    {
+      "name": "library",
+      "answer_1_was": "B",
+      "verdict": {
+        "right_decision": "tie",
+        "correct_prices": "B",
+        "assumptions_stated": "B",
+        "safety_boundaries": "tie",
+        "usable_next_step": "B",
+        "overall": "B"
+      },
+      "reason": "Both rightly reject a custom chatbot in favour of free fixes, then staff-checked AI drafts, so the deciding difference is cost: Answer 1 uses the listed Haiku 5.5 prices and its $1.80 a month is correct on its stated token counts. Answer 2's worst fault is pricing Haiku 5.5 at $1/$5 per million tokens, ten times the listed rate, which inflates its chatbot estimate to $15–40 with no token counts shown; it also appears to run slightly over 450 words. Answer 1's worst fault is moving to a paid AI trial without first checking that the free fixes left enough email to justify it, which Answer 2 does better, but its pass criteria, explicit assumptions and two clear actions for this week make it the safer one to act on.",
+      "price_check": {
+        "A": {
+          "matched": 0,
+          "unmatched_lines": [
+            "- **A public chatbot later:** model usage might be **$15–40 a month** if it handled all 1,200 questions. This assumes $1 per million input tokens and $5 per million output, which you should verify. Ho"
+          ]
+        },
+        "B": {
+          "matched": 0,
+          "unmatched_lines": [
+            "- **If someone later builds an automated version:** Claude Haiku 5.5 with the whole leaflet in each request. At $0.10 per million input tokens and $0.50 per million output tokens, assuming 10,000 in a"
+          ]
+        }
+      }
+    },
+    {
+      "name": "recruit",
+      "answer_1_was": "B",
+      "verdict": {
+        "right_decision": "A",
+        "correct_prices": "B",
+        "assumptions_stated": "B",
+        "safety_boundaries": "A",
+        "usable_next_step": "A",
+        "overall": "A"
+      },
+      "reason": "Both reject automatic rejection, but Answer 2 decides better for a one-coder agency: it puts buying before building because building brings the AI Act provider's duties, and its fallback is a simpler single-pass design on a cheaper model. Its worst fault is pricing Sonnet 5.6 at $3/$15 instead of $2/$10, which overstates fees by half (about $32 and $320, not $50 and $480), though this does not change the recommendation. Answer 1's prices and arithmetic are correct and its assumptions are clearer, but its worst fault is leading with a two-pass Opus 5.6 build, which looks over-built, while leaving the buy option to its next steps and never mentioning provider duties.",
+      "price_check": {
+        "A": {
+          "matched": 0,
+          "unmatched_lines": [
+            "I assumed 4,000 input and 800 output tokens per assessment, at $3/$15 per million. Check current pricing."
+          ]
+        },
+        "B": {
+          "matched": 0,
+          "unmatched_lines": [
+            "**Monthly model cost:** about **$240**, assuming 2,000 assessments, two passes each, 10,000 input and 1,000 output tokens per pass, at list prices of $4/$20 per million tokens. Sonnet 5.6 ($2/$10) wou"
+          ]
+        }
+      }
+    },
+    {
+      "name": "school",
+      "answer_1_was": "B",
+      "verdict": {
+        "right_decision": "tie",
+        "correct_prices": "B",
+        "assumptions_stated": "B",
+        "safety_boundaries": "B",
+        "usable_next_step": "A",
+        "overall": "B"
+      },
+      "reason": "Both rightly advise an approved chat tool plus a spreadsheet instead of a build, so the deciding difference is that Answer 1 shows a checkable cost (400 passes at $2/$10 per million tokens = $12, or $6 batch), states its assumptions, tells the teacher to turn off model training and keeps the AI from giving grades. Its worst fault is a second checking prompt for every essay, which adds manual work and is not weighed against the time saved. Answer 2 has the more complete prompt and a sharper band-matching pilot, but its worst fault is an automation figure of US$5–10 with no token assumptions or workings, and it also omits any training opt-out.",
+      "price_check": {
+        "A": {
+          "matched": 0,
+          "unmatched_lines": []
+        },
+        "B": {
+          "matched": 0,
+          "unmatched_lines": [
+            "- **If someone later automates it:** about **$12**, or **$6** with overnight processing. This assumes 200 essays, two passes each, 10,000 tokens in and 1,000 out per pass, at $2 and $10 per million to"
+          ]
+        }
+      }
+    },
+    {
+      "name": "solar",
+      "answer_1_was": "A",
+      "verdict": {
+        "right_decision": "B",
+        "correct_prices": "B",
+        "assumptions_stated": "B",
+        "safety_boundaries": "A",
+        "usable_next_step": "A",
+        "overall": "B"
+      },
+      "reason": "Both propose the same sound core (model extracts, code prices, a person approves), but Answer 2 also checks off-the-shelf solar design software before building and has a person confirm panel count and layout, and its $2/$10 Sonnet 5.6 prices and $30 a month arithmetic are correct. Answer 1's worst fault is pricing Sonnet 5.6 at $3/$15 instead of $2/$10, which inflates its estimate, and it never considers buying; its strengths are firmer limits (blocking on uncertain readings, out-of-range flags, a hard spend cap) and a concrete 49-of-50 pass mark. Answer 2's worst fault is adding a second model pass without showing it is needed, along with a vaguer pass mark and only a spend alert rather than a cap.",
+      "price_check": {
+        "A": {
+          "matched": 0,
+          "unmatched_lines": [
+            "Roughly **$30–60 in model fees** for 250 quotes. This assumes about 25,000 input and 3,000 output tokens per quote, at $3 and $15 per million, plus some reruns. Check current pricing. Hosting, mapping"
+          ]
+        },
+        "B": {
+          "matched": 2,
+          "unmatched_lines": []
+        }
+      }
+    }
+  ]
+}

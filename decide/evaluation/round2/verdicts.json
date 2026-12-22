@@ -1,0 +1,188 @@
+{
+  "tally": {
+    "right_decision": {
+      "A": 3,
+      "B": 1,
+      "tie": 2
+    },
+    "correct_prices": {
+      "A": 1,
+      "B": 4,
+      "tie": 1
+    },
+    "assumptions_stated": {
+      "A": 0,
+      "B": 6,
+      "tie": 0
+    },
+    "safety_boundaries": {
+      "A": 3,
+      "B": 1,
+      "tie": 2
+    },
+    "usable_next_step": {
+      "A": 2,
+      "B": 1,
+      "tie": 3
+    },
+    "overall": {
+      "A": 3,
+      "B": 3,
+      "tie": 0
+    }
+  },
+  "results": [
+    {
+      "name": "docs",
+      "answer_1_was": "A",
+      "verdict": {
+        "right_decision": "A",
+        "correct_prices": "B",
+        "assumptions_stated": "B",
+        "safety_boundaries": "A",
+        "usable_next_step": "tie",
+        "overall": "A"
+      },
+      "reason": "The deciding difference is torque handling: Answer 1 keeps the model from writing safety values at all, inserting them from an approved table keyed by model, serial range and revision, while Answer 2 lets the model copy them and admits its number check misses a correct quote from the wrong page, leaving the engineer to catch it. Answer 1's worst fault is pricing Sonnet 5.6 at $3/$15 instead of $2/$10, which overstates model cost (about $144, not $220) but does not change the decision; its verified table is also a heavy ongoing workload. Answer 2's prices and arithmetic are correct and its assumptions clearer, but its worst faults are that weaker torque control and a monthly cost that covers model fees only, leaving search and hosting unestimated.",
+      "price_check": {
+        "A": {
+          "matched": 0,
+          "unmatched_lines": [
+            "| Model (about 20k tokens in, 800 out per question, assuming $3/$15 per million) | 220 |"
+          ]
+        },
+        "B": {
+          "matched": 0,
+          "unmatched_lines": [
+            "**Monthly cost: about $360 in model fees.** This assumes 3,000 questions, two model passes, and 10,000 input plus 1,000 output tokens per pass, at $4 and $20 per million tokens. The token sizes are my"
+          ]
+        }
+      }
+    },
+    {
+      "name": "hotel",
+      "answer_1_was": "A",
+      "verdict": {
+        "right_decision": "A",
+        "correct_prices": "B",
+        "assumptions_stated": "B",
+        "safety_boundaries": "A",
+        "usable_next_step": "A",
+        "overall": "A"
+      },
+      "reason": "Both recommend nearly the same human-approved script, but Answer 1 is better to act on: it starts with a stronger model for guest-facing replies at trivial cost, estimates the staff time (8-17 hours a month), bars false claims that something was fixed, and sets a pass threshold for the trial. Its worst fault is quoting Sonnet 5.6 at $3/$15 instead of the listed $2/$10, though this only overstates the cost and its 'under $10' total still holds. Answer 2's prices and arithmetic are correct and its assumptions are clearer, but its worst fault is defaulting to the cheapest model with batching to save a few dollars a month, which adds delay and a separate path for urgent complaints, and its trial has no pass mark.",
+      "price_check": {
+        "A": {
+          "matched": 0,
+          "unmatched_lines": [
+            "**Monthly cost:** probably **under $10** in model fees. This assumes about 0.7 million input and 0.2 million output tokens, at $3 and $15 per million; check current prices. The bigger cost is staff ti"
+          ]
+        },
+        "B": {
+          "matched": 0,
+          "unmatched_lines": []
+        }
+      }
+    },
+    {
+      "name": "market",
+      "answer_1_was": "B",
+      "verdict": {
+        "right_decision": "tie",
+        "correct_prices": "B",
+        "assumptions_stated": "B",
+        "safety_boundaries": "tie",
+        "usable_next_step": "A",
+        "overall": "B"
+      },
+      "reason": "Both reject the agent team, trial an off-the-shelf tool first and fall back to one small script run per market, so the deciding difference is that Answer 1 prices Sonnet 5.6 correctly ($2/$10, with sound arithmetic to $2-3 a month) and adds a second pass checking claims against their sources. Answer 1's worst fault is that its 300,000 input tokens per memo looks low for two passes of web research, and the key question of where the lead's two weeks go is left near the end. Answer 2 has the better sequenced next steps with a clear go/no-go test, but its worst fault is pricing Sonnet 5.6 at $3/$15, which overstates its token cost by 50%, and it relies on the lead alone to catch wrong claims.",
+      "price_check": {
+        "A": {
+          "matched": 0,
+          "unmatched_lines": [
+            "My assumptions are 1.5 million input and 50,000 output tokens per memo, at $3 and $15 per million, plus search fees. That is about $6 a memo, or **about $10 a month** on average. With reruns and testi"
+          ]
+        },
+        "B": {
+          "matched": 0,
+          "unmatched_lines": [
+            "- Assumed per memo, both passes: 300,000 input tokens at $2 per million and 20,000 output tokens at $10 per million, so $0.80."
+          ]
+        }
+      }
+    },
+    {
+      "name": "payroll",
+      "answer_1_was": "B",
+      "verdict": {
+        "right_decision": "A",
+        "correct_prices": "A",
+        "assumptions_stated": "B",
+        "safety_boundaries": "A",
+        "usable_next_step": "tie",
+        "overall": "A"
+      },
+      "reason": "Both correctly recommend human-approved drafts and checking vendor imports first, but Answer 2 fits a 12-person firm better: one extraction pass on the cheaper Sonnet 5.6, a budget line for developer maintenance, and legal clearance as an explicit step before the trial. Answer 1's worst fault is pricing Opus 5.6 at $5/$25 when the list price is $4/$20, so its $80 should be about $62 (it does flag the prices as unverified), and it defaults to a dearer model with two passes. Answer 2's worst fault is giving model cost only as 'under €100/month' with no token assumptions or arithmetic, and it leaves the accuracy threshold undefined where Answer 1 suggests concrete pass marks.",
+      "price_check": {
+        "A": {
+          "matched": 0,
+          "unmatched_lines": []
+        },
+        "B": {
+          "matched": 0,
+          "unmatched_lines": [
+            "**Monthly model cost: about $80.** This assumes 700 emails, two passes, 5,000 input and 1,000 output tokens per pass, $5/$25 per million input/output tokens, plus 10% for regional hosting. The prices "
+          ]
+        }
+      }
+    },
+    {
+      "name": "stock",
+      "answer_1_was": "A",
+      "verdict": {
+        "right_decision": "tie",
+        "correct_prices": "tie",
+        "assumptions_stated": "B",
+        "safety_boundaries": "tie",
+        "usable_next_step": "B",
+        "overall": "B"
+      },
+      "reason": "Both correctly reject an AI agent, check the till first and use a simple script with human approval, so the deciding difference is that Answer 2 names a concrete low-cost setup (Google Sheets, a short script, Gmail drafts), states its assumption that nobody on staff codes, and pilots with one supplier and specific failure cases. Answer 1's worst fault is that it states no assumptions about staff skills or existing accounts and leaves the build platform vague, with no order log, though its weekly spend cap and overdue-order flag are better than anything equivalent in Answer 2. Answer 2's worst fault is that it relies on someone pressing send each morning, without explaining how the 'on order' mark gets set or how the CSV reaches Google Sheets, and it has no total spend cap.",
+      "price_check": {
+        "A": {
+          "matched": 0,
+          "unmatched_lines": []
+        },
+        "B": {
+          "matched": 0,
+          "unmatched_lines": []
+        }
+      }
+    },
+    {
+      "name": "vet",
+      "answer_1_was": "B",
+      "verdict": {
+        "right_decision": "B",
+        "correct_prices": "B",
+        "assumptions_stated": "B",
+        "safety_boundaries": "B",
+        "usable_next_step": "tie",
+        "overall": "B"
+      },
+      "reason": "Both refuse an automated 'it can wait', but Answer 1 needs no AI and alerts a person to every message with a backup, whereas Answer 2 puts an AI check in the core build, so an emergency it misses sits in a morning queue with only the fixed reply as protection. Answer 1's $5.40 and $18 figures match the $4/$20 list prices with token assumptions shown, while Answer 2 gives 'from memory' estimates with no token basis and appears to run slightly over 450 words. Answer 1's worst fault is assuming a two-vet practice can staff a 15-minute overnight response without costing it; Answer 2's is the silent AI miss, though its advice to price a phone triage service first is the best single step in either.",
+      "price_check": {
+        "A": {
+          "matched": 0,
+          "unmatched_lines": []
+        },
+        "B": {
+          "matched": 0,
+          "unmatched_lines": [
+            "**Model cost: about $5.40 a month.** This assumes 150 messages, two calls each, 2,000 input and 500 output tokens per call, at $4 and $20 per million tokens. At 10,000 and 1,000 tokens it is $18. Neit"
+          ]
+        }
+      }
+    }
+  ]
+}
