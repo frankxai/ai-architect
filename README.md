@@ -27,6 +27,10 @@ The [catalog](catalog/README.md) holds seven workload patterns realized on Googl
 
 Templates are local-tested; no provider deployment receipt exists yet. In Claude Code, `/architect-visualize` writes a chosen pattern's views into `docs/architecture/views/`.
 
+## Ten-minute decision brief
+
+Before the nine stages, `decide/` answers the first question: what shape should this system be. Open [`decide/workbench.html`](decide/workbench.html) in a browser, or run `node decide/cli.mjs intake.json --out brief/`. Fixed rules return seven decisions with evidence, alternatives, a monthly model cost and the input changes that would alter each choice. No model is called. See [`decide/README.md`](decide/README.md).
+
 ## Install
 
 Four paths in, depending on your harness. Every one of them runs on your own model keys,
@@ -194,6 +198,8 @@ Tools: `architect_status`, `architect_check_artifacts`, `architect_check_roi`,
 harness as a local stdio server. Initialization copies the two process contracts
 once inside `docs/architecture/`; it refuses symlink paths. Execution failures
 are returned as MCP tool errors.
+
+The same server exposes `decision_brief`, which takes a `decide/` intake and returns the brief and its JSON.
 
 ## Deploy reference labs
 

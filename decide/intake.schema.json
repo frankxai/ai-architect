@@ -1,0 +1,244 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ai-architect decision intake v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "job",
+    "harm",
+    "side_effects",
+    "runs_per_month",
+    "input_tokens_per_run",
+    "output_tokens_per_run",
+    "steps_known",
+    "rules_expressible_in_code",
+    "parallel_subtasks",
+    "knowledge_pages",
+    "knowledge_change",
+    "latency",
+    "data_sensitivity",
+    "residency",
+    "zero_retention_required",
+    "team_skills",
+    "existing_cloud",
+    "external_systems",
+    "budget_per_month_usd",
+    "value_per_accepted_usd",
+    "labelled_examples",
+    "reads_outsider_content"
+  ],
+  "properties": {
+    "reads_outsider_content": {
+      "type": "boolean",
+      "description": "Does it read content written by outsiders, such as email, web pages or uploads?"
+    },
+    "job": {
+      "type": "string",
+      "minLength": 3,
+      "description": "The job, in one sentence."
+    },
+    "harm": {
+      "type": "object",
+      "required": [
+        "who",
+        "severity"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "who": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Who is harmed if the result is wrong."
+        },
+        "severity": {
+          "type": "string",
+          "enum": [
+            "none",
+            "low",
+            "moderate",
+            "severe"
+          ],
+          "description": "How badly."
+        }
+      }
+    },
+    "side_effects": {
+      "type": "string",
+      "enum": [
+        "none",
+        "reversible",
+        "irreversible"
+      ],
+      "description": "Does the system change or send anything, and can it be undone?"
+    },
+    "runs_per_month": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "description": "Runs per month. Null if unknown."
+    },
+    "input_tokens_per_run": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "description": "Input tokens per run. Null if not measured."
+    },
+    "output_tokens_per_run": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "description": "Output tokens per run. Null if not measured."
+    },
+    "tokens_measured_on": {
+      "type": "string",
+      "enum": [
+        "single_call",
+        "whole_run"
+      ],
+      "description": "Were the tokens measured on one plain model call, or on the whole system run?"
+    },
+    "steps_known": {
+      "type": "boolean",
+      "description": "Are the steps known in advance?"
+    },
+    "rules_expressible_in_code": {
+      "type": "boolean",
+      "description": "Can the rule for a correct result be written as ordinary code?"
+    },
+    "parallel_subtasks": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Independent subtasks that could run at the same time."
+    },
+    "knowledge_pages": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "description": "Pages of reference material the job needs. 0 for none, null if unknown."
+    },
+    "knowledge_change": {
+      "type": "string",
+      "enum": [
+        "static",
+        "monthly",
+        "daily",
+        "realtime"
+      ],
+      "description": "How often that material changes."
+    },
+    "latency": {
+      "type": "string",
+      "enum": [
+        "interactive",
+        "minutes",
+        "within_24h"
+      ],
+      "description": "How long the requester can wait."
+    },
+    "data_sensitivity": {
+      "type": "string",
+      "enum": [
+        "public",
+        "internal",
+        "personal",
+        "regulated"
+      ],
+      "description": "Most sensitive data involved."
+    },
+    "residency": {
+      "type": "string",
+      "enum": [
+        "any",
+        "us",
+        "eu",
+        "other"
+      ],
+      "description": "Where data must stay."
+    },
+    "zero_retention_required": {
+      "type": "boolean",
+      "description": "Must the vendor keep no prompts or responses?"
+    },
+    "team_skills": {
+      "type": "string",
+      "enum": [
+        "none",
+        "scripting",
+        "software"
+      ],
+      "description": "Who maintains it."
+    },
+    "existing_cloud": {
+      "type": "string",
+      "enum": [
+        "none",
+        "vercel",
+        "cloudflare",
+        "gcp",
+        "aws",
+        "azure",
+        "railway"
+      ],
+      "description": "Cloud already in use."
+    },
+    "external_systems": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Systems it has to read or write."
+    },
+    "budget_per_month_usd": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "description": "Ceiling for model spend per month, USD. Null if none set."
+    },
+    "value_per_accepted_usd": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "description": "Value of one accepted result, USD. Null if unknown."
+    },
+    "labelled_examples": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Real examples with a known correct answer."
+    },
+    "acceptance_rate": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "exclusiveMinimum": 0,
+      "maximum": 1,
+      "description": "Share of runs accepted, 0 to 1. Null if not measured."
+    },
+    "review_minutes_per_run": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "description": "Human review minutes per run. 0 if none, null if unknown."
+    },
+    "review_cost_per_hour_usd": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "description": "Cost of one reviewer hour, USD."
+    }
+  }
+}

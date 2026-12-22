@@ -1,0 +1,897 @@
+{
+  "schema": "ai-architect.decision.v1",
+  "generated_on": "2026-12-22",
+  "intake": {
+    "tokens_measured_on": "single_call",
+    "acceptance_rate": 0.7,
+    "review_minutes_per_run": 5,
+    "review_cost_per_hour_usd": 60,
+    "job": "Research each new market across five independent angles and write a memo",
+    "harm": {
+      "who": "the strategy team",
+      "severity": "low"
+    },
+    "side_effects": "none",
+    "runs_per_month": 200,
+    "input_tokens_per_run": 20000,
+    "output_tokens_per_run": 3000,
+    "steps_known": false,
+    "rules_expressible_in_code": false,
+    "parallel_subtasks": 5,
+    "knowledge_pages": 0,
+    "knowledge_change": "daily",
+    "latency": "minutes",
+    "data_sensitivity": "public",
+    "residency": "any",
+    "zero_retention_required": false,
+    "team_skills": "software",
+    "existing_cloud": "cloudflare",
+    "external_systems": 1,
+    "budget_per_month_usd": null,
+    "value_per_accepted_usd": 50,
+    "labelled_examples": 20,
+    "reads_outsider_content": false
+  },
+  "do_not_build": null,
+  "contradictions": [],
+  "human_gates": [],
+  "risks": [],
+  "buy": {
+    "option": "buy a finished product",
+    "look_for": [
+      "It runs your own real cases before you pay, and gets them right often enough.",
+      "It says so when it cannot finish a case, instead of guessing.",
+      "It connects to the systems you need (1) with permissions you can limit.",
+      "You can export your data and switch it off."
+    ],
+    "wins_if": [
+      "It gets your real cases right at least as often as a small prototype of your own.",
+      "Its monthly price is below a build: about $420 a month in model cost, plus your time to build, check and maintain it.",
+      "Nobody on your team has time to own a build after it ships."
+    ]
+  },
+  "decisions": {
+    "model_harness": {
+      "model": "claude-opus-5-6",
+      "harness": "Claude Agent SDK in a process you operate",
+      "route": "first-party API",
+      "choice": "Claude Opus 5.6, Claude Agent SDK in a process you operate, first-party API",
+      "because": [
+        {
+          "rule": "Open-ended work starts on the model Anthropic recommends for most workloads.",
+          "input": "steps known in advance: no",
+          "evidenceId": "E27"
+        },
+        {
+          "rule": "The agent loop runs where you control it.",
+          "input": "steps known in advance: no",
+          "evidenceId": "E22"
+        }
+      ],
+      "alternatives": [
+        {
+          "option": "Claude Managed Agents",
+          "whyNot": "in beta, and your team can run the loop itself (E24)"
+        },
+        {
+          "option": "Claude Fable 5.2",
+          "whyNot": "only if Opus 5.6 at higher effort still fails your real cases (E28)"
+        }
+      ],
+      "assumptions": [
+        "This is a starting candidate. Confirm it on your own real cases before relying on it.",
+        "Only Anthropic models are recommended, because only their pages were re-read for this version."
+      ],
+      "stepped_down_from": null,
+      "confidence": {
+        "level": "medium",
+        "reason": "rests on an assumption listed here"
+      },
+      "flips": [
+        {
+          "input": "steps_known",
+          "from": false,
+          "to": true,
+          "newChoice": "Claude Haiku 5.5, direct API calls from your code, first-party API"
+        },
+        {
+          "input": "rules_expressible_in_code",
+          "from": false,
+          "to": true,
+          "newChoice": "no model, your own code"
+        },
+        {
+          "input": "residency",
+          "from": "any",
+          "to": "us",
+          "newChoice": "Claude Opus 5.6, Claude Agent SDK in a process you operate, first-party API with US-only inference"
+        },
+        {
+          "input": "residency",
+          "from": "any",
+          "to": "eu",
+          "newChoice": "Claude Opus 5.6, Claude Agent SDK in a process you operate, Amazon Bedrock, regional endpoint"
+        },
+        {
+          "input": "residency",
+          "from": "any",
+          "to": "other",
+          "newChoice": "Claude Opus 5.6, Claude Agent SDK in a process you operate, region to be confirmed"
+        },
+        {
+          "input": "zero_retention_required",
+          "from": false,
+          "to": true,
+          "newChoice": "Claude Sonnet 5.6, Claude Agent SDK in a process you operate, first-party API"
+        },
+        {
+          "input": "team_skills",
+          "from": "software",
+          "to": "none",
+          "newChoice": "Claude Opus 5.6, Claude Managed Agents (beta), first-party API"
+        },
+        {
+          "input": "budget_per_month_usd",
+          "from": null,
+          "to": 1,
+          "newChoice": "Claude Opus 5.6, Claude Agent SDK in a process you operate, first-party API (no model fits the budget)"
+        },
+        {
+          "input": "budget_per_month_usd",
+          "from": null,
+          "to": 10,
+          "newChoice": "Claude Haiku 5.5, Claude Agent SDK in a process you operate, first-party API"
+        }
+      ]
+    },
+    "agent_team": {
+      "because": [
+        {
+          "rule": "Independent directions can run at the same time.",
+          "input": "independent subtasks: 5",
+          "evidenceId": "E10"
+        },
+        {
+          "rule": "The value per result covers the extra tokens.",
+          "input": "value of one accepted result in USD: 50",
+          "evidenceId": "E09"
+        }
+      ],
+      "alternatives": [
+        {
+          "option": "one agent with tools",
+          "whyNot": "would work through independent directions one after another"
+        }
+      ],
+      "assumptions": [
+        "The subtasks do not depend on each other or need one shared context (E11).",
+        "Measure one agent on your 20 real cases first and keep the team only if it does better."
+      ],
+      "choice": "agent team",
+      "shape": "agent team",
+      "confidence": {
+        "level": "medium",
+        "reason": "rests on an assumption listed here"
+      },
+      "flips": [
+        {
+          "input": "harm.severity",
+          "from": "low",
+          "to": "moderate",
+          "newChoice": "agent team, then a check of the result"
+        },
+        {
+          "input": "harm.severity",
+          "from": "low",
+          "to": "severe",
+          "newChoice": "agent team, then a check of the result, with human approval"
+        },
+        {
+          "input": "side_effects",
+          "from": "none",
+          "to": "irreversible",
+          "newChoice": "agent team, with human approval"
+        },
+        {
+          "input": "input_tokens_per_run",
+          "from": 20000,
+          "to": 485001,
+          "newChoice": "one agent with tools"
+        },
+        {
+          "input": "steps_known",
+          "from": false,
+          "to": true,
+          "newChoice": "several model calls side by side, run by your code"
+        },
+        {
+          "input": "rules_expressible_in_code",
+          "from": false,
+          "to": true,
+          "newChoice": "plain code"
+        },
+        {
+          "input": "parallel_subtasks",
+          "from": 5,
+          "to": 1,
+          "newChoice": "one agent with tools"
+        },
+        {
+          "input": "budget_per_month_usd",
+          "from": null,
+          "to": 1,
+          "newChoice": "one agent with tools"
+        },
+        {
+          "input": "value_per_accepted_usd",
+          "from": 50,
+          "to": 10.1428,
+          "newChoice": "one agent with tools"
+        },
+        {
+          "input": "labelled_examples",
+          "from": 20,
+          "to": 19,
+          "newChoice": "one agent with tools"
+        },
+        {
+          "input": "acceptance_rate",
+          "from": 0.7,
+          "to": 0.1419,
+          "newChoice": "one agent with tools"
+        },
+        {
+          "input": "review_minutes_per_run",
+          "from": 5,
+          "to": 32.9001,
+          "newChoice": "one agent with tools"
+        },
+        {
+          "input": "review_cost_per_hour_usd",
+          "from": 60,
+          "to": 394.8005,
+          "newChoice": "one agent with tools"
+        }
+      ]
+    },
+    "context_memory": {
+      "because": [
+        {
+          "rule": "The instructions and examples in the prompt are the context.",
+          "input": "pages of reference material: 0",
+          "evidenceId": "E03"
+        },
+        {
+          "rule": "A multi-step run writes its state to notes outside the context window.",
+          "input": "steps known in advance: no",
+          "evidenceId": "E14"
+        }
+      ],
+      "alternatives": [
+        {
+          "option": "retrieval index",
+          "whyNot": "there is no reference material"
+        }
+      ],
+      "assumptions": [],
+      "choice": "prompt only, plus a notes file",
+      "confidence": {
+        "level": "high",
+        "reason": "every input it uses is stated and its evidence is in date. It is still a starting decision until tested"
+      },
+      "flips": [
+        {
+          "input": "steps_known",
+          "from": false,
+          "to": true,
+          "newChoice": "prompt only"
+        },
+        {
+          "input": "rules_expressible_in_code",
+          "from": false,
+          "to": true,
+          "newChoice": "no model context"
+        },
+        {
+          "input": "knowledge_pages",
+          "from": 0,
+          "to": 1,
+          "newChoice": "whole knowledge base in the prompt, plus a notes file"
+        },
+        {
+          "input": "knowledge_pages",
+          "from": 0,
+          "to": 501,
+          "newChoice": "the agent looks up pages when it needs them, plus a notes file"
+        }
+      ]
+    },
+    "skills_mcp": {
+      "because": [
+        {
+          "rule": "Give the agent a few tools that do not overlap.",
+          "input": "systems to read or write: 1",
+          "evidenceId": "E15"
+        },
+        {
+          "rule": "Put the procedure in a skill.",
+          "input": "systems to read or write: 1",
+          "evidenceId": "E17"
+        }
+      ],
+      "alternatives": [
+        {
+          "option": "MCP server",
+          "whyNot": "one system used by one agent needs no shared protocol"
+        }
+      ],
+      "assumptions": [],
+      "choice": "tools built into the agent, plus one written procedure",
+      "confidence": {
+        "level": "high",
+        "reason": "every input it uses is stated and its evidence is in date. It is still a starting decision until tested"
+      },
+      "flips": [
+        {
+          "input": "steps_known",
+          "from": false,
+          "to": true,
+          "newChoice": "code calls the systems"
+        },
+        {
+          "input": "rules_expressible_in_code",
+          "from": false,
+          "to": true,
+          "newChoice": "none"
+        },
+        {
+          "input": "external_systems",
+          "from": 1,
+          "to": 2,
+          "newChoice": "shared connectors (MCP servers) loaded when needed, plus one written procedure"
+        },
+        {
+          "input": "external_systems",
+          "from": 1,
+          "to": 0,
+          "newChoice": "one written procedure (a skill), no connectors"
+        }
+      ]
+    },
+    "evaluation": {
+      "because": [
+        {
+          "rule": "Run the labelled cases on every change.",
+          "input": "real cases with a known answer: 20",
+          "evidenceId": "E20"
+        }
+      ],
+      "alternatives": [
+        {
+          "option": "model grader for everything",
+          "whyNot": "slower, costs tokens and can vary between runs"
+        }
+      ],
+      "assumptions": [],
+      "choice": "automatic checks in code; a model grades only what code cannot judge",
+      "confidence": {
+        "level": "high",
+        "reason": "every input it uses is stated and its evidence is in date. It is still a starting decision until tested"
+      },
+      "flips": [
+        {
+          "input": "harm.severity",
+          "from": "low",
+          "to": "severe",
+          "newChoice": "automatic checks in code; a model grades only what code cannot judge, with human review of samples"
+        },
+        {
+          "input": "rules_expressible_in_code",
+          "from": false,
+          "to": true,
+          "newChoice": "code tests with expected outputs"
+        },
+        {
+          "input": "labelled_examples",
+          "from": 20,
+          "to": 19,
+          "newChoice": "collect real failures first"
+        }
+      ]
+    },
+    "deployment": {
+      "because": [
+        {
+          "rule": "The agent loop needs a process that can outlive one web request.",
+          "input": "steps known in advance: no",
+          "evidenceId": "E22"
+        }
+      ],
+      "alternatives": [
+        {
+          "option": "a function that ends with the web request",
+          "whyNot": "a run of unknown length can outlast the request"
+        }
+      ],
+      "assumptions": [],
+      "host": "Cloudflare",
+      "choice": "a process that keeps running until the job is done",
+      "pattern": "grounded-research-desk",
+      "template": {
+        "id": "durable-worker",
+        "path": "templates/deploy/durable-worker",
+        "note": "A dry-run lab with an in-memory queue. Jobs are lost on restart; it shows the shape and is not production code."
+      },
+      "confidence": {
+        "level": "high",
+        "reason": "every input it uses is stated and its evidence is in date. It is still a starting decision until tested"
+      },
+      "flips": [
+        {
+          "input": "steps_known",
+          "from": false,
+          "to": true,
+          "newChoice": "a service that responds to each request"
+        },
+        {
+          "input": "rules_expressible_in_code",
+          "from": false,
+          "to": true,
+          "newChoice": "scheduled job or function"
+        },
+        {
+          "input": "team_skills",
+          "from": "software",
+          "to": "none",
+          "newChoice": "hosted agent sessions (Claude Managed Agents, beta)"
+        }
+      ]
+    },
+    "economics": {
+      "because": [
+        {
+          "rule": "Monthly cost uses list price and 15 pass(es) per run: about 15x: Anthropic data for its research system relative to chat, not measured on your workload.",
+          "input": "runs per month: 200",
+          "evidenceId": "E08"
+        }
+      ],
+      "alternatives": [
+        {
+          "option": "Claude Haiku 5.5: $10.5 a month",
+          "whyNot": "not the chosen starting model; compare on your own cases"
+        },
+        {
+          "option": "Claude Sonnet 5.6: $210 a month",
+          "whyNot": "not the chosen starting model; compare on your own cases"
+        },
+        {
+          "option": "Claude Fable 5.2: $840 a month",
+          "whyNot": "not the chosen starting model; compare on your own cases"
+        }
+      ],
+      "assumptions": [
+        "about 15x: Anthropic data for its research system relative to chat, not measured on your workload",
+        "No prompt caching is assumed, so a cached design costs less. Review time and hosting are not in the model budget."
+      ],
+      "formula": "monthly model cost = runs per month x passes x (input tokens / 1,000,000 x input price + output tokens / 1,000,000 x output price)",
+      "candidates": [
+        {
+          "model": "claude-haiku-5-5",
+          "status": "priced",
+          "mode_factor": 1,
+          "per_run_usd": 0.0525,
+          "monthly_usd": {
+            "low": 10.5,
+            "base": 10.5,
+            "high": 15,
+            "recommended": 10.5
+          },
+          "band": {
+            "low": "same as base: batch is not available to this design",
+            "base": "list price",
+            "high": "every rejected run repeated until accepted: base / acceptance rate 0.7"
+          },
+          "arithmetic": "200 runs x 15 x (20000 / 1e6 x $0.1 + 3000 / 1e6 x $0.5) = $10.5",
+          "price": {
+            "input": 0.1,
+            "output": 0.5,
+            "retrieved_at": "2026-12-22",
+            "source_url": "https://platform.claude.com/docs/en/about-claude/pricing"
+          },
+          "passes": {
+            "factor": 15,
+            "evidenceId": "E08",
+            "label": "about 15x: Anthropic data for its research system relative to chat, not measured on your workload"
+          }
+        },
+        {
+          "model": "claude-sonnet-5-6",
+          "status": "priced",
+          "mode_factor": 1,
+          "per_run_usd": 1.05,
+          "monthly_usd": {
+            "low": 210,
+            "base": 210,
+            "high": 300,
+            "recommended": 210
+          },
+          "band": {
+            "low": "same as base: batch is not available to this design",
+            "base": "list price",
+            "high": "every rejected run repeated until accepted: base / acceptance rate 0.7"
+          },
+          "arithmetic": "200 runs x 15 x (20000 / 1e6 x $2 + 3000 / 1e6 x $10) = $210",
+          "price": {
+            "input": 2,
+            "output": 10,
+            "retrieved_at": "2026-12-22",
+            "source_url": "https://platform.claude.com/docs/en/about-claude/pricing"
+          },
+          "passes": {
+            "factor": 15,
+            "evidenceId": "E08",
+            "label": "about 15x: Anthropic data for its research system relative to chat, not measured on your workload"
+          }
+        },
+        {
+          "model": "claude-opus-5-6",
+          "status": "priced",
+          "mode_factor": 1,
+          "per_run_usd": 2.1,
+          "monthly_usd": {
+            "low": 420,
+            "base": 420,
+            "high": 600,
+            "recommended": 420
+          },
+          "band": {
+            "low": "same as base: batch is not available to this design",
+            "base": "list price",
+            "high": "every rejected run repeated until accepted: base / acceptance rate 0.7"
+          },
+          "arithmetic": "200 runs x 15 x (20000 / 1e6 x $4 + 3000 / 1e6 x $20) = $420",
+          "price": {
+            "input": 4,
+            "output": 20,
+            "retrieved_at": "2026-12-22",
+            "source_url": "https://platform.claude.com/docs/en/about-claude/pricing"
+          },
+          "passes": {
+            "factor": 15,
+            "evidenceId": "E08",
+            "label": "about 15x: Anthropic data for its research system relative to chat, not measured on your workload"
+          }
+        },
+        {
+          "model": "claude-fable-5-2",
+          "status": "priced",
+          "mode_factor": 1,
+          "per_run_usd": 4.2,
+          "monthly_usd": {
+            "low": 840,
+            "base": 840,
+            "high": 1200,
+            "recommended": 840
+          },
+          "band": {
+            "low": "same as base: batch is not available to this design",
+            "base": "list price",
+            "high": "every rejected run repeated until accepted: base / acceptance rate 0.7"
+          },
+          "arithmetic": "200 runs x 15 x (20000 / 1e6 x $8 + 3000 / 1e6 x $40) = $840",
+          "price": {
+            "input": 8,
+            "output": 40,
+            "retrieved_at": "2026-12-22",
+            "source_url": "https://platform.claude.com/docs/en/about-claude/pricing"
+          },
+          "passes": {
+            "factor": 15,
+            "evidenceId": "E08",
+            "label": "about 15x: Anthropic data for its research system relative to chat, not measured on your workload"
+          }
+        }
+      ],
+      "runs_known": true,
+      "list_prices": [
+        {
+          "model": "claude-haiku-5-5",
+          "input": 0.1,
+          "output": 0.5,
+          "retrieved_at": "2026-12-22",
+          "source_url": "https://platform.claude.com/docs/en/about-claude/pricing"
+        },
+        {
+          "model": "claude-sonnet-5-6",
+          "input": 2,
+          "output": 10,
+          "retrieved_at": "2026-12-22",
+          "source_url": "https://platform.claude.com/docs/en/about-claude/pricing"
+        },
+        {
+          "model": "claude-opus-5-6",
+          "input": 4,
+          "output": 20,
+          "retrieved_at": "2026-12-22",
+          "source_url": "https://platform.claude.com/docs/en/about-claude/pricing"
+        },
+        {
+          "model": "claude-fable-5-2",
+          "input": 8,
+          "output": 40,
+          "retrieved_at": "2026-12-22",
+          "source_url": "https://platform.claude.com/docs/en/about-claude/pricing"
+        }
+      ],
+      "not_priced": [
+        "GPT-5.6 Terra",
+        "GPT-5.6 Luna",
+        "Gemini 3.5 Flash"
+      ],
+      "cost": {
+        "model": "claude-opus-5-6",
+        "status": "priced",
+        "mode_factor": 1,
+        "per_run_usd": 2.1,
+        "monthly_usd": {
+          "low": 420,
+          "base": 420,
+          "high": 600,
+          "recommended": 420
+        },
+        "band": {
+          "low": "same as base: batch is not available to this design",
+          "base": "list price",
+          "high": "every rejected run repeated until accepted: base / acceptance rate 0.7"
+        },
+        "arithmetic": "200 runs x 15 x (20000 / 1e6 x $4 + 3000 / 1e6 x $20) = $420",
+        "price": {
+          "input": 4,
+          "output": 20,
+          "retrieved_at": "2026-12-22",
+          "source_url": "https://platform.claude.com/docs/en/about-claude/pricing"
+        },
+        "passes": {
+          "factor": 15,
+          "evidenceId": "E08",
+          "label": "about 15x: Anthropic data for its research system relative to chat, not measured on your workload"
+        }
+      },
+      "per_accepted": {
+        "status": "known",
+        "usd": 10.1429,
+        "break_even_value_usd": 10.1429,
+        "arithmetic": "($2.1 + $5) / 0.7 = $10.1429",
+        "monthly_net_usd": 5580
+      },
+      "choice": "pays for itself",
+      "confidence": {
+        "level": "medium",
+        "reason": "rests on an assumption listed here"
+      },
+      "flips": [
+        {
+          "input": "rules_expressible_in_code",
+          "from": false,
+          "to": true,
+          "newChoice": "no model cost"
+        },
+        {
+          "input": "budget_per_month_usd",
+          "from": null,
+          "to": 1,
+          "newChoice": "priced, over budget"
+        },
+        {
+          "input": "value_per_accepted_usd",
+          "from": 50,
+          "to": 7.9428,
+          "newChoice": "costs more than the stated value"
+        },
+        {
+          "input": "acceptance_rate",
+          "from": 0.7,
+          "to": 0.1111,
+          "newChoice": "costs more than the stated value"
+        },
+        {
+          "input": "review_minutes_per_run",
+          "from": 5,
+          "to": 34.4401,
+          "newChoice": "costs more than the stated value"
+        },
+        {
+          "input": "review_cost_per_hour_usd",
+          "from": 60,
+          "to": 413.2805,
+          "newChoice": "costs more than the stated value"
+        }
+      ]
+    }
+  },
+  "plan": [
+    {
+      "step": 1,
+      "stage": "frame",
+      "command": "/architect-frame",
+      "action": "Write the job, who is harmed by a wrong result and what counts as accepted.",
+      "check": "One sentence names an accepted result that two people would judge the same way."
+    },
+    {
+      "step": 2,
+      "stage": "discover",
+      "command": "/architect-discover",
+      "action": "Collect real inputs, their token counts and the failures you already see.",
+      "check": "At least 20 real cases are saved with the expected result."
+    },
+    {
+      "step": 3,
+      "stage": "decide",
+      "command": "/architect-decide",
+      "action": "Record Claude Opus 5.6, Claude Agent SDK in a process you operate, first-party API as the starting choice, with its alternatives and what would change it.",
+      "check": "Each decision names its evidence and an owner."
+    },
+    {
+      "step": 4,
+      "stage": "cost",
+      "command": "/architect-cost",
+      "action": "Replace assumptions with measured tokens and prices.",
+      "check": "node scripts/check-roi.mjs docs/architecture passes."
+    },
+    {
+      "step": 5,
+      "stage": "prove",
+      "command": "/architect-prove",
+      "action": "Build the tests before the system: automatic checks in code; a model grades only what code cannot judge.",
+      "check": "The tests fail on a deliberately wrong output."
+    },
+    {
+      "step": 6,
+      "stage": null,
+      "command": null,
+      "action": "Build the smallest shape: agent team. Measure one agent first and add the team only if it does better. Read catalog pattern grounded-research-desk. Start from templates/deploy/durable-worker.",
+      "check": "One real input runs end to end and passes the tests."
+    },
+    {
+      "step": 7,
+      "stage": "operate",
+      "command": "/architect-operate",
+      "action": "Deploy as: a process that keeps running until the job is done on Cloudflare. Set alerts and a way to switch it off.",
+      "check": "You can switch it off and replay one failed run."
+    },
+    {
+      "step": 8,
+      "stage": "verify",
+      "command": "/architect-verify",
+      "action": "Have someone who did not build it run the tests and the failure cases.",
+      "check": "A dated receipt records the result."
+    }
+  ],
+  "inputs_that_changed_nothing": [
+    "reads_outsider_content",
+    "runs_per_month",
+    "output_tokens_per_run",
+    "tokens_measured_on",
+    "knowledge_change",
+    "latency",
+    "data_sensitivity",
+    "existing_cloud"
+  ],
+  "evidence": [
+    {
+      "id": "E03",
+      "claim": "A single well-fed model call is enough for many applications.",
+      "quote": "optimizing single LLM calls with retrieval and in-context examples is usually enough",
+      "source_url": "https://www.anthropic.com/research/building-effective-agents",
+      "retrieved_at": "2026-12-22",
+      "review_by": "2027-06-22",
+      "stale": false
+    },
+    {
+      "id": "E08",
+      "claim": "In Anthropic data, agents used about 4x and multi-agent systems about 15x the tokens of chat.",
+      "quote": "agents typically use about 4× more tokens than chat interactions, and multi-agent systems use about 15× more tokens than chats",
+      "source_url": "https://www.anthropic.com/research/multi-agent-research-system",
+      "retrieved_at": "2026-12-22",
+      "review_by": "2027-06-22",
+      "stale": false
+    },
+    {
+      "id": "E09",
+      "claim": "Multi-agent systems need tasks valuable enough to pay for the extra tokens.",
+      "quote": "multi-agent systems require tasks where the value of the task is high enough to pay for the increased performance",
+      "source_url": "https://www.anthropic.com/research/multi-agent-research-system",
+      "retrieved_at": "2026-12-22",
+      "review_by": "2027-06-22",
+      "stale": false
+    },
+    {
+      "id": "E10",
+      "claim": "Multi-agent research excels at breadth-first queries with independent directions.",
+      "quote": "excel especially for breadth-first queries that involve pursuing multiple independent directions simultaneously",
+      "source_url": "https://www.anthropic.com/research/multi-agent-research-system",
+      "retrieved_at": "2026-12-22",
+      "review_by": "2027-06-22",
+      "stale": false
+    },
+    {
+      "id": "E14",
+      "claim": "Agents keep long-running state in notes outside the context window.",
+      "quote": "the agent regularly writes notes persisted to memory outside of the context window",
+      "source_url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+      "retrieved_at": "2026-12-22",
+      "review_by": "2027-06-22",
+      "stale": false
+    },
+    {
+      "id": "E15",
+      "claim": "Too many or overlapping tools distract agents.",
+      "quote": "Too many tools or overlapping tools can also distract agents from pursuing efficient strategies.",
+      "source_url": "https://www.anthropic.com/research/writing-tools-for-agents",
+      "retrieved_at": "2026-12-22",
+      "review_by": "2027-06-22",
+      "stale": false
+    },
+    {
+      "id": "E17",
+      "claim": "A skill is loaded in levels, so a written procedure costs little context until used.",
+      "quote": "This metadata is the first level of progressive disclosure",
+      "source_url": "https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills",
+      "retrieved_at": "2026-12-22",
+      "review_by": "2027-06-22",
+      "stale": false
+    },
+    {
+      "id": "E20",
+      "claim": "Prefer deterministic graders, use model graders only where needed, and add human checks.",
+      "quote": "We recommend choosing deterministic graders where possible, LLM graders where necessary or for additional flexibility, and using human graders judiciously",
+      "source_url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+      "retrieved_at": "2026-12-22",
+      "review_by": "2027-06-22",
+      "stale": false
+    },
+    {
+      "id": "E22",
+      "claim": "The Agent SDK runs the agent loop in a process you operate.",
+      "quote": "in a process you operate",
+      "source_url": "https://code.claude.com/docs/en/agent-sdk/overview.md",
+      "retrieved_at": "2026-12-22",
+      "review_by": "2027-03-22",
+      "stale": false
+    },
+    {
+      "id": "E24",
+      "claim": "Claude Managed Agents is in beta.",
+      "quote": "Claude Managed Agents is in beta.",
+      "source_url": "https://platform.claude.com/docs/en/managed-agents/overview.md",
+      "retrieved_at": "2026-12-22",
+      "review_by": "2027-03-22",
+      "stale": false
+    },
+    {
+      "id": "E27",
+      "claim": "Anthropic suggests starting with Opus 5.6 for most workloads.",
+      "quote": "for most workloads",
+      "source_url": "https://platform.claude.com/docs/en/models/overview.md",
+      "retrieved_at": "2026-12-22",
+      "review_by": "2027-03-22",
+      "stale": false
+    },
+    {
+      "id": "E28",
+      "claim": "Fable 5.2 is for demanding work, or when evals on Opus 5.6 still fall short.",
+      "quote": "or when your evals on Claude Opus 5.6 at higher effort still fall short",
+      "source_url": "https://platform.claude.com/docs/en/models/overview.md",
+      "retrieved_at": "2026-12-22",
+      "review_by": "2027-03-22",
+      "stale": false
+    }
+  ],
+  "cannot_know": [
+    "Whether any model is good enough at your task. Only a test on your own cases can show that.",
+    "Your real token use, acceptance rate or review time beyond what you typed.",
+    "Price changes after the price rows were read, or what a cloud platform or your contract charges.",
+    "Whether the design meets a law or contract. Ask someone qualified.",
+    "What happens when two inputs change at once. Flips vary one input at a time over a fixed set of values."
+  ]
+}

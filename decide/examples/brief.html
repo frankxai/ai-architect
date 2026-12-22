@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Architecture decision brief</title>
+<style>:root{color-scheme:light dark;--bg:#fbfaf7;--fg:#1c1b19;--mute:#5f5b53;--line:#ddd8cd;--mark:#fff1c2;--accent:#1f5f8b}
+@media (prefers-color-scheme:dark){:root{--bg:#141414;--fg:#ece9e2;--mute:#a9a49a;--line:#34322e;--mark:#3a3115;--accent:#8cc4ea}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-wrap:anywhere}
+.brief h1,.brief h2{font-family:Georgia,"Times New Roman",serif;line-height:1.25;text-wrap:balance}
+.brief h1{font-size:1.7rem;margin:0 0 .75rem}
+.brief h2{font-size:1.3rem;margin:2rem 0 .5rem;padding-top:1rem;border-top:1px solid var(--line)}
+.brief h3{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:1rem 0 .25rem}
+.brief ul{padding-left:1.1rem;margin:.25rem 0}
+.brief li{margin:.2rem 0}
+.brief ul.flip{list-style:none;padding:0}
+.brief ul.flip li{background:var(--mark);border-radius:4px;padding:.3rem .55rem}
+.brief ul.plan{list-style:none;padding:0}
+a{color:var(--accent)}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1rem 3rem}</style>
+</head>
+<body><main class="brief">
+<h1>Architecture decision brief</h1>
+<p>Job: Research each new market across five independent angles and write a memo</p>
+<p>Generated 2026-12-22 by rules, without a model. These are starting decisions to test, not proof.</p>
+<h2>Summary</h2>
+<ul><li>Model and how it runs: Claude Opus 5.6, Claude Agent SDK in a process you operate, first-party API (confidence medium)</li><li>Agent team: agent team (confidence medium)</li><li>Context and memory: prompt only, plus a notes file (confidence high)</li><li>Procedures and connectors: tools built into the agent, plus one written procedure (confidence high)</li><li>Evaluation: automatic checks in code; a model grades only what code cannot judge (confidence high)</li><li>Deployment: a process that keeps running until the job is done (confidence high)</li><li>Operating economics: pays for itself (confidence medium)</li></ul>
+<h2>Model and how it runs</h2>
+<p>Choice: Claude Opus 5.6, Claude Agent SDK in a process you operate, first-party API</p>
+<p>Confidence: medium. Reason: rests on an assumption listed here.</p>
+<h3>Because</h3>
+<ul><li>Open-ended work starts on the model Anthropic recommends for most workloads. [steps known in advance: no; E27]</li><li>The agent loop runs where you control it. [steps known in advance: no; E22]</li></ul>
+<h3>Alternatives</h3>
+<ul><li>Claude Managed Agents: in beta, and your team can run the loop itself (E24)</li><li>Claude Fable 5.2: only if Opus 5.6 at higher effort still fails your real cases (E28)</li></ul>
+<h3>Assumptions</h3>
+<ul><li>This is a starting candidate. Confirm it on your own real cases before relying on it.</li><li>Only Anthropic models are recommended, because only their pages were re-read for this version.</li></ul>
+<h3>What would change it (one input at a time, over tested values)</h3>
+<ul class="flip"><li>steps known in advance from no to yes: Claude Haiku 5.5, direct API calls from your code, first-party API</li><li>the rule can be written as code from no to yes: no model, your own code</li><li>where data must stay from anywhere to the US: Claude Opus 5.6, Claude Agent SDK in a process you operate, first-party API with US-only inference</li><li>where data must stay from anywhere to the EU: Claude Opus 5.6, Claude Agent SDK in a process you operate, Amazon Bedrock, regional endpoint</li><li>where data must stay from anywhere to another region: Claude Opus 5.6, Claude Agent SDK in a process you operate, region to be confirmed</li><li>the vendor may keep nothing from no to yes: Claude Sonnet 5.6, Claude Agent SDK in a process you operate, first-party API</li><li>coding skill on the team from software engineering to none: Claude Opus 5.6, Claude Managed Agents (beta), first-party API</li><li>monthly model budget in USD from unknown to 1: Claude Opus 5.6, Claude Agent SDK in a process you operate, first-party API (no model fits the budget)</li><li>monthly model budget in USD from unknown to 10: Claude Haiku 5.5, Claude Agent SDK in a process you operate, first-party API</li></ul>
+<h2>Agent team</h2>
+<p>Choice: agent team</p>
+<p>Confidence: medium. Reason: rests on an assumption listed here.</p>
+<h3>Because</h3>
+<ul><li>Independent directions can run at the same time. [independent subtasks: 5; E10]</li><li>The value per result covers the extra tokens. [value of one accepted result in USD: 50; E09]</li></ul>
+<h3>Alternatives</h3>
+<ul><li>one agent with tools: would work through independent directions one after another</li></ul>
+<h3>Assumptions</h3>
+<ul><li>The subtasks do not depend on each other or need one shared context (E11).</li><li>Measure one agent on your 20 real cases first and keep the team only if it does better.</li></ul>
+<h3>What would change it (one input at a time, over tested values)</h3>
+<ul class="flip"><li>harm from a wrong result from low to moderate: agent team, then a check of the result</li><li>harm from a wrong result from low to severe: agent team, then a check of the result, with human approval</li><li>what it changes or sends from nothing to changes that cannot be undone: agent team, with human approval</li><li>input tokens per run from 20000 to 485001: one agent with tools</li><li>steps known in advance from no to yes: several model calls side by side, run by your code</li><li>the rule can be written as code from no to yes: plain code</li><li>independent subtasks from 5 to 1: one agent with tools</li><li>monthly model budget in USD from unknown to 1: one agent with tools</li><li>value of one accepted result in USD from 50 to 10.1428: one agent with tools</li><li>real cases with a known answer from 20 to 19: one agent with tools</li><li>share of results accepted from 0.7 to 0.1419: one agent with tools</li><li>review minutes per run from 5 to 32.9001: one agent with tools</li><li>reviewer cost per hour in USD from 60 to 394.8005: one agent with tools</li></ul>
+<h2>Context and memory</h2>
+<p>Choice: prompt only, plus a notes file</p>
+<p>Confidence: high. Reason: every input it uses is stated and its evidence is in date. It is still a starting decision until tested.</p>
+<h3>Because</h3>
+<ul><li>The instructions and examples in the prompt are the context. [pages of reference material: 0; E03]</li><li>A multi-step run writes its state to notes outside the context window. [steps known in advance: no; E14]</li></ul>
+<h3>Alternatives</h3>
+<ul><li>retrieval index: there is no reference material</li></ul>
+<h3>What would change it (one input at a time, over tested values)</h3>
+<ul class="flip"><li>steps known in advance from no to yes: prompt only</li><li>the rule can be written as code from no to yes: no model context</li><li>pages of reference material from 0 to 1: whole knowledge base in the prompt, plus a notes file</li><li>pages of reference material from 0 to 501: the agent looks up pages when it needs them, plus a notes file</li></ul>
+<h2>Procedures and connectors</h2>
+<p>Choice: tools built into the agent, plus one written procedure</p>
+<p>Confidence: high. Reason: every input it uses is stated and its evidence is in date. It is still a starting decision until tested.</p>
+<h3>Because</h3>
+<ul><li>Give the agent a few tools that do not overlap. [systems to read or write: 1; E15]</li><li>Put the procedure in a skill. [systems to read or write: 1; E17]</li></ul>
+<h3>Alternatives</h3>
+<ul><li>MCP server: one system used by one agent needs no shared protocol</li></ul>
+<h3>What would change it (one input at a time, over tested values)</h3>
+<ul class="flip"><li>steps known in advance from no to yes: code calls the systems</li><li>the rule can be written as code from no to yes: none</li><li>systems to read or write from 1 to 2: shared connectors (MCP servers) loaded when needed, plus one written procedure</li><li>systems to read or write from 1 to 0: one written procedure (a skill), no connectors</li></ul>
+<h2>Evaluation</h2>
+<p>Choice: automatic checks in code; a model grades only what code cannot judge</p>
+<p>Confidence: high. Reason: every input it uses is stated and its evidence is in date. It is still a starting decision until tested.</p>
+<h3>Because</h3>
+<ul><li>Run the labelled cases on every change. [real cases with a known answer: 20; E20]</li></ul>
+<h3>Alternatives</h3>
+<ul><li>model grader for everything: slower, costs tokens and can vary between runs</li></ul>
+<h3>What would change it (one input at a time, over tested values)</h3>
+<ul class="flip"><li>harm from a wrong result from low to severe: automatic checks in code; a model grades only what code cannot judge, with human review of samples</li><li>the rule can be written as code from no to yes: code tests with expected outputs</li><li>real cases with a known answer from 20 to 19: collect real failures first</li></ul>
+<h2>Deployment</h2>
+<p>Choice: a process that keeps running until the job is done</p>
+<p>Confidence: high. Reason: every input it uses is stated and its evidence is in date. It is still a starting decision until tested.</p>
+<h3>Because</h3>
+<ul><li>The agent loop needs a process that can outlive one web request. [steps known in advance: no; E22]</li></ul>
+<p>Where: Cloudflare.</p>
+<p>Closest catalog pattern: catalog/patterns/grounded-research-desk.json</p>
+<p>Deploy template: templates/deploy/durable-worker. A dry-run lab with an in-memory queue. Jobs are lost on restart; it shows the shape and is not production code.</p>
+<h3>Alternatives</h3>
+<ul><li>a function that ends with the web request: a run of unknown length can outlast the request</li></ul>
+<h3>What would change it (one input at a time, over tested values)</h3>
+<ul class="flip"><li>steps known in advance from no to yes: a service that responds to each request</li><li>the rule can be written as code from no to yes: scheduled job or function</li><li>coding skill on the team from software engineering to none: hosted agent sessions (Claude Managed Agents, beta)</li></ul>
+<h2>Operating economics</h2>
+<p>Choice: pays for itself</p>
+<p>Confidence: medium. Reason: rests on an assumption listed here.</p>
+<h3>Because</h3>
+<ul><li>Monthly cost uses list price and 15 pass(es) per run: about 15x: Anthropic data for its research system relative to chat, not measured on your workload. [runs per month: 200; E08]</li></ul>
+<ul><li>Model cost per month, USD: low 420, base 420, high 600</li><li>Arithmetic: 200 runs x 15 x (20000 / 1e6 x $4 + 3000 / 1e6 x $20) = $420</li><li>low: same as base: batch is not available to this design</li><li>base: list price</li><li>high: every rejected run repeated until accepted: base / acceptance rate 0.7</li><li>Price rows read 2026-12-22: https://platform.claude.com/docs/en/about-claude/pricing</li><li>Cost per accepted result: $10.1429. ($2.1 + $5) / 0.7 = $10.1429</li><li>Break-even value per accepted result: $10.1429</li><li>Monthly value minus model and review cost: $5580</li><li>List price. Claude Haiku 5.5: $0.1 in, $0.5 out per million tokens (read 2026-12-22; prompts over 100,000 tokens cost more)</li><li>List price. Claude Sonnet 5.6: $2 in, $10 out per million tokens (read 2026-12-22)</li><li>List price. Claude Opus 5.6: $4 in, $20 out per million tokens (read 2026-12-22)</li><li>List price. Claude Fable 5.2: $8 in, $40 out per million tokens (read 2026-12-22)</li><li>Not compared, price row out of date: GPT-5.6 Terra</li><li>Not compared, price row out of date: GPT-5.6 Luna</li><li>Not compared, price row out of date: Gemini 3.5 Flash</li></ul>
+<h3>Alternatives</h3>
+<ul><li>Claude Haiku 5.5: $10.5 a month: not the chosen starting model; compare on your own cases</li><li>Claude Sonnet 5.6: $210 a month: not the chosen starting model; compare on your own cases</li><li>Claude Fable 5.2: $840 a month: not the chosen starting model; compare on your own cases</li></ul>
+<h3>Assumptions</h3>
+<ul><li>about 15x: Anthropic data for its research system relative to chat, not measured on your workload</li><li>No prompt caching is assumed, so a cached design costs less. Review time and hosting are not in the model budget.</li></ul>
+<h3>What would change it (one input at a time, over tested values)</h3>
+<ul class="flip"><li>the rule can be written as code from no to yes: no model cost</li><li>monthly model budget in USD from unknown to 1: priced, over budget</li><li>value of one accepted result in USD from 50 to 7.9428: costs more than the stated value</li><li>share of results accepted from 0.7 to 0.1111: costs more than the stated value</li><li>review minutes per run from 5 to 34.4401: costs more than the stated value</li><li>reviewer cost per hour in USD from 60 to 413.2805: costs more than the stated value</li></ul>
+<h2>Buy a finished product instead</h2>
+<p>Compare this with building before you start. No product is named or priced here.</p>
+<h3>What to look for</h3>
+<ul><li>It runs your own real cases before you pay, and gets them right often enough.</li><li>It says so when it cannot finish a case, instead of guessing.</li><li>It connects to the systems you need (1) with permissions you can limit.</li><li>You can export your data and switch it off.</li></ul>
+<h3>What would make it win</h3>
+<ul><li>It gets your real cases right at least as often as a small prototype of your own.</li><li>Its monthly price is below a build: about $420 a month in model cost, plus your time to build, check and maintain it.</li><li>Nobody on your team has time to own a build after it ships.</li></ul>
+<h2>Inputs that changed no choice</h2>
+<p>reads content written by outsiders, runs per month, output tokens per run, what the tokens were measured on, how often the material changes, how long the requester can wait, most sensitive data, cloud in use. They can still change the cost figures.</p>
+<h2>Implementation plan</h2>
+<p>The /architect commands run in order and stop at a failed check. Mark a stage you do not need as SKIPPED with a reason.</p>
+<ul class="plan"><li>1. /architect-frame: Write the job, who is harmed by a wrong result and what counts as accepted. Check: One sentence names an accepted result that two people would judge the same way.</li><li>2. /architect-discover: Collect real inputs, their token counts and the failures you already see. Check: At least 20 real cases are saved with the expected result.</li><li>3. /architect-decide: Record Claude Opus 5.6, Claude Agent SDK in a process you operate, first-party API as the starting choice, with its alternatives and what would change it. Check: Each decision names its evidence and an owner.</li><li>4. /architect-cost: Replace assumptions with measured tokens and prices. Check: node scripts/check-roi.mjs docs/architecture passes.</li><li>5. /architect-prove: Build the tests before the system: automatic checks in code; a model grades only what code cannot judge. Check: The tests fail on a deliberately wrong output.</li><li>6. Build the smallest shape: agent team. Measure one agent first and add the team only if it does better. Read catalog pattern grounded-research-desk. Start from templates/deploy/durable-worker. Check: One real input runs end to end and passes the tests.</li><li>7. /architect-operate: Deploy as: a process that keeps running until the job is done on Cloudflare. Set alerts and a way to switch it off. Check: You can switch it off and replay one failed run.</li><li>8. /architect-verify: Have someone who did not build it run the tests and the failure cases. Check: A dated receipt records the result.</li></ul>
+<h2>Evidence</h2>
+<ul><li>E03: A single well-fed model call is enough for many applications. &quot;optimizing single LLM calls with retrieval and in-context examples is usually enough&quot; Read 2026-12-22, review by 2027-06-22. <a href="https://www.anthropic.com/research/building-effective-agents">source</a></li><li>E08: In Anthropic data, agents used about 4x and multi-agent systems about 15x the tokens of chat. &quot;agents typically use about 4× more tokens than chat interactions, and multi-agent systems use about 15× more tokens than chats&quot; Read 2026-12-22, review by 2027-06-22. <a href="https://www.anthropic.com/research/multi-agent-research-system">source</a></li><li>E09: Multi-agent systems need tasks valuable enough to pay for the extra tokens. &quot;multi-agent systems require tasks where the value of the task is high enough to pay for the increased performance&quot; Read 2026-12-22, review by 2027-06-22. <a href="https://www.anthropic.com/research/multi-agent-research-system">source</a></li><li>E10: Multi-agent research excels at breadth-first queries with independent directions. &quot;excel especially for breadth-first queries that involve pursuing multiple independent directions simultaneously&quot; Read 2026-12-22, review by 2027-06-22. <a href="https://www.anthropic.com/research/multi-agent-research-system">source</a></li><li>E14: Agents keep long-running state in notes outside the context window. &quot;the agent regularly writes notes persisted to memory outside of the context window&quot; Read 2026-12-22, review by 2027-06-22. <a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents">source</a></li><li>E15: Too many or overlapping tools distract agents. &quot;Too many tools or overlapping tools can also distract agents from pursuing efficient strategies.&quot; Read 2026-12-22, review by 2027-06-22. <a href="https://www.anthropic.com/research/writing-tools-for-agents">source</a></li><li>E17: A skill is loaded in levels, so a written procedure costs little context until used. &quot;This metadata is the first level of progressive disclosure&quot; Read 2026-12-22, review by 2027-06-22. <a href="https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills">source</a></li><li>E20: Prefer deterministic graders, use model graders only where needed, and add human checks. &quot;We recommend choosing deterministic graders where possible, LLM graders where necessary or for additional flexibility, and using human graders judiciously&quot; Read 2026-12-22, review by 2027-06-22. <a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents">source</a></li><li>E22: The Agent SDK runs the agent loop in a process you operate. &quot;in a process you operate&quot; Read 2026-12-22, review by 2027-03-22. <a href="https://code.claude.com/docs/en/agent-sdk/overview.md">source</a></li><li>E24: Claude Managed Agents is in beta. &quot;Claude Managed Agents is in beta.&quot; Read 2026-12-22, review by 2027-03-22. <a href="https://platform.claude.com/docs/en/managed-agents/overview.md">source</a></li><li>E27: Anthropic suggests starting with Opus 5.6 for most workloads. &quot;for most workloads&quot; Read 2026-12-22, review by 2027-03-22. <a href="https://platform.claude.com/docs/en/models/overview.md">source</a></li><li>E28: Fable 5.2 is for demanding work, or when evals on Opus 5.6 still fall short. &quot;or when your evals on Claude Opus 5.6 at higher effort still fall short&quot; Read 2026-12-22, review by 2027-03-22. <a href="https://platform.claude.com/docs/en/models/overview.md">source</a></li></ul>
+<h2>What this brief cannot know</h2>
+<ul><li>Whether any model is good enough at your task. Only a test on your own cases can show that.</li><li>Your real token use, acceptance rate or review time beyond what you typed.</li><li>Price changes after the price rows were read, or what a cloud platform or your contract charges.</li><li>Whether the design meets a law or contract. Ask someone qualified.</li><li>What happens when two inputs change at once. Flips vary one input at a time over a fixed set of values.</li></ul>
+</main></body>
+</html>

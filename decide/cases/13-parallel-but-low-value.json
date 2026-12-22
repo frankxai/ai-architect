@@ -1,0 +1,44 @@
+{
+  "intake": {
+    "job": "Summarise five news sources about each account",
+    "harm": {
+      "who": "sales staff",
+      "severity": "low"
+    },
+    "side_effects": "none",
+    "runs_per_month": 2000,
+    "input_tokens_per_run": 20000,
+    "output_tokens_per_run": 2000,
+    "tokens_measured_on": "single_call",
+    "steps_known": false,
+    "rules_expressible_in_code": false,
+    "parallel_subtasks": 5,
+    "knowledge_pages": 0,
+    "knowledge_change": "daily",
+    "latency": "minutes",
+    "data_sensitivity": "public",
+    "residency": "any",
+    "zero_retention_required": false,
+    "team_skills": "software",
+    "existing_cloud": "none",
+    "external_systems": 1,
+    "budget_per_month_usd": null,
+    "value_per_accepted_usd": 0.2,
+    "labelled_examples": 10,
+    "reads_outsider_content": false,
+    "acceptance_rate": 0.8,
+    "review_minutes_per_run": 0,
+    "review_cost_per_hour_usd": null
+  },
+  "expected": {
+    "shape": "one agent with tools",
+    "gates": []
+  },
+  "why": [
+    {
+      "expect": "one agent with tools",
+      "evidenceId": "E09",
+      "reason": "The value per result does not cover a team."
+    }
+  ]
+}

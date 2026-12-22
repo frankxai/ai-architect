@@ -1,0 +1,48 @@
+{
+  "intake": {
+    "job": "Every night, convert supplier CSV files into rows in our database",
+    "harm": {
+      "who": "the finance team",
+      "severity": "low"
+    },
+    "side_effects": "reversible",
+    "runs_per_month": 30,
+    "input_tokens_per_run": null,
+    "output_tokens_per_run": null,
+    "tokens_measured_on": "single_call",
+    "steps_known": true,
+    "rules_expressible_in_code": true,
+    "parallel_subtasks": 0,
+    "knowledge_pages": 0,
+    "knowledge_change": "static",
+    "latency": "within_24h",
+    "data_sensitivity": "internal",
+    "residency": "any",
+    "zero_retention_required": false,
+    "team_skills": "software",
+    "existing_cloud": "aws",
+    "external_systems": 2,
+    "budget_per_month_usd": null,
+    "value_per_accepted_usd": null,
+    "labelled_examples": 20,
+    "reads_outsider_content": false,
+    "acceptance_rate": null,
+    "review_minutes_per_run": null,
+    "review_cost_per_hour_usd": null
+  },
+  "expected": {
+    "shape": "plain code",
+    "model": null,
+    "context": "no model context",
+    "tools": "none",
+    "economics": "no model cost",
+    "gates": []
+  },
+  "why": [
+    {
+      "expect": "plain code",
+      "evidenceId": "E02",
+      "reason": "The mapping can be written as code, so no model or agent is needed."
+    }
+  ]
+}

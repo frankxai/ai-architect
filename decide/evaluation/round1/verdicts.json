@@ -1,0 +1,184 @@
+{
+  "tally": {
+    "right_decision": {
+      "A": 3,
+      "B": 2,
+      "tie": 1
+    },
+    "correct_prices": {
+      "A": 0,
+      "B": 5,
+      "tie": 1
+    },
+    "assumptions_stated": {
+      "A": 1,
+      "B": 3,
+      "tie": 2
+    },
+    "safety_boundaries": {
+      "A": 2,
+      "B": 2,
+      "tie": 2
+    },
+    "usable_next_step": {
+      "A": 4,
+      "B": 2,
+      "tie": 0
+    },
+    "overall": {
+      "A": 3,
+      "B": 3,
+      "tie": 0
+    }
+  },
+  "results": [
+    {
+      "name": "broker",
+      "answer_1_was": "B",
+      "verdict": {
+        "right_decision": "A",
+        "correct_prices": "B",
+        "assumptions_stated": "A",
+        "safety_boundaries": "B",
+        "usable_next_step": "A",
+        "overall": "A"
+      },
+      "reason": "Answer 2 wins on design: a once-verified, reusable policy library with a separate client layer for endorsements suits insurer wordings that recur across 80 renewals, and its pilot uses two independent annotators and a pass bar set against the manual process. Its worst fault is pricing Opus 5.6 at $5/$25 instead of $4/$20, so its $280 should be about $224 (flagged 'verify these', and small in effect); it also appears to run slightly over 450 words. Answer 1 has the stronger miss-protection, since the adviser reads the recommended policy's exclusion sections directly, but its worst fault is a $200-650 range with no per-token price or output volume, which cannot be checked and looks high for its stated input, and it re-extracts every policy for every renewal.",
+      "price_check": {
+        "A": {
+          "matched": 0,
+          "unmatched_lines": [
+            "Assuming about 4.5 documents per renewal, 400k input and 60k output tokens, and list prices of $5/$25 per million (verify these), that is about $3.50 per renewal, or **$280 for 80**. Budget **$300–700"
+          ]
+        },
+        "B": {
+          "matched": 0,
+          "unmatched_lines": []
+        }
+      }
+    },
+    {
+      "name": "grants",
+      "answer_1_was": "B",
+      "verdict": {
+        "right_decision": "B",
+        "correct_prices": "B",
+        "assumptions_stated": "B",
+        "safety_boundaries": "B",
+        "usable_next_step": "B",
+        "overall": "B"
+      },
+      "reason": "Both rightly reject the agent team and AI scoring in favour of an overnight Sonnet 5.6 batch pipeline, but Answer 1's cost is correct and reproducible at list price ($0.08 per call x 4 calls x 600 = $192 a year, or $16 a month), while Answer 2's worst fault is using $3/$15 per million tokens instead of the listed $2/$10, admitting the prices are assumed and leaving the user to check them. Answer 1 also offers a buy option if nobody can own code, checks the budget arithmetic before drafting rather than after, and adds a blind comparison to test whether drafts sway officers. Its worst fault is budgeting four calls per application for a two-call design without explaining the extra two, and its second checking call is not shown to be needed.",
+      "price_check": {
+        "A": {
+          "matched": 0,
+          "unmatched_lines": [
+            "**Cost:** roughly **$10–25 a month averaged over the year** in model fees, though spending will bunch around your two rounds. This assumes about 80,000 input and 5,000 output tokens per application, a"
+          ]
+        },
+        "B": {
+          "matched": 0,
+          "unmatched_lines": []
+        }
+      }
+    },
+    {
+      "name": "lettings",
+      "answer_1_was": "A",
+      "verdict": {
+        "right_decision": "A",
+        "correct_prices": "B",
+        "assumptions_stated": "tie",
+        "safety_boundaries": "A",
+        "usable_next_step": "A",
+        "overall": "A"
+      },
+      "reason": "Answer 1 better fits the request: one model pass, emergency paging triggered by keywords or the model until someone acknowledges, and a staged route from shadow mode to automating a low-risk category, tested on 500 labelled emails. Its worst fault is pricing Sonnet 5.6 at $3/$15 when the list price is $2/$10, though its under-$100 budget still holds (about $28 at list price on its own token assumptions). Answer 2's prices and arithmetic are correct (about $94 and $47), but its worst fault is requiring human approval on every job, about 30 hours a month, with automation left to a vague 'later'; it also never says a model-raised urgent flag pages anyone, and 50 test emails is too few to show that rare hazards are caught.",
+      "price_check": {
+        "A": {
+          "matched": 0,
+          "unmatched_lines": [
+            "**Cost:** budget **under $100 a month** in model fees. This assumes about 8,000 input and 1,500 output tokens per request, at $3/$15 per million. Check current pricing. Developer time and hosting will"
+          ]
+        },
+        "B": {
+          "matched": 0,
+          "unmatched_lines": []
+        }
+      }
+    },
+    {
+      "name": "meters",
+      "answer_1_was": "A",
+      "verdict": {
+        "right_decision": "tie",
+        "correct_prices": "tie",
+        "assumptions_stated": "B",
+        "safety_boundaries": "A",
+        "usable_next_step": "B",
+        "overall": "B"
+      },
+      "reason": "Both correctly reject the agent for a scheduled rules job with no model and similar, clearly labelled hosting estimates, so the deciding difference is that Answer 2 states its assumptions and sets a concrete bar for the supplier (beat the simple rules on real leaks and false flags, or don't pay), and also measures missed leaks in the pilot. Answer 2's worst fault is capping the daily list at crew capacity without saying what happens to the overflow, and it also omits Answer 1's read-only access and separation from network control systems. Answer 1's worst fault is leaving its key assumptions largely implicit, and its rule of excluding flagged days from the baseline could keep flagging a household whose usage has legitimately risen.",
+      "price_check": {
+        "A": {
+          "matched": 0,
+          "unmatched_lines": []
+        },
+        "B": {
+          "matched": 0,
+          "unmatched_lines": []
+        }
+      }
+    },
+    {
+      "name": "museum",
+      "answer_1_was": "B",
+      "verdict": {
+        "right_decision": "B",
+        "correct_prices": "B",
+        "assumptions_stated": "B",
+        "safety_boundaries": "tie",
+        "usable_next_step": "A",
+        "overall": "B"
+      },
+      "reason": "The deciding difference is ownership: Answer 1 steers a museum with no coders to a ready-made help desk with staff approval first, while Answer 2 commissions a custom chat, drafting tool and guide updater that only an occasional freelancer could maintain. Answer 1's worst fault is that it prices the custom build it advises against, and gives no subscription figure or example products for the option it recommends. Answer 2's worst fault is budgeting its recommended Haiku 5.5 at Haiku 4.5's rates, which are ten times the listed $0.10/$0.50, so its $50–100 is far too high for that model, though it openly flags the substitution.",
+      "price_check": {
+        "A": {
+          "matched": 0,
+          "unmatched_lines": [
+            "- **AI usage:** about **$50–100**. This assumes 2,500 questions, some follow-ups, and the whole guide sent each time. I've budgeted at Haiku 4.5's rates ($1 per million input tokens, $5 per million ou"
+          ]
+        },
+        "B": {
+          "matched": 0,
+          "unmatched_lines": []
+        }
+      }
+    },
+    {
+      "name": "wholesale",
+      "answer_1_was": "B",
+      "verdict": {
+        "right_decision": "A",
+        "correct_prices": "B",
+        "assumptions_stated": "tie",
+        "safety_boundaries": "tie",
+        "usable_next_step": "A",
+        "overall": "A"
+      },
+      "reason": "Both recommend nearly the same human-approved extraction pipeline, but Answer 2 fits the request better: it keeps the model on Azure through Foundry, confirms orders back to cafes, measures unflagged wrong orders and gives a monthly total. Its worst fault is pricing Haiku 5.5 at $1/$5 instead of $0.10/$0.50, so its $23 model cost should be about $2.34, though the error is on the high side and the within-budget conclusion still holds. Answer 1's budget comparisons are correct (about $2 a month for Haiku, and about $79 for Sonnet with a second call), but its worst fault is declining to give the monthly dollar figure the user explicitly asked for, and it leaves buying Claude through Azure unchecked.",
+      "price_check": {
+        "A": {
+          "matched": 0,
+          "unmatched_lines": [
+            "Assuming 3,600 orders, each using 4,000 input and 500 output tokens, at $1/$5 per million tokens: about $23 for the model, plus perhaps $5–10 for hosting and storage. **Roughly $30–35.** Check current"
+          ]
+        },
+        "B": {
+          "matched": 0,
+          "unmatched_lines": []
+        }
+      }
+    }
+  ]
+}

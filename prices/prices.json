@@ -2,13 +2,129 @@
   "schema": "ai-architect.prices.v1",
   "rows": [
     {
+      "item": "Claude Fable 5.2 — input tokens",
+      "unit": "per 1M input tokens",
+      "unit_price": 8.0,
+      "currency": "USD",
+      "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "retrieved_at": "2026-12-22",
+      "notes": "Standard first-party API pricing, global routing, no prompt caching.",
+      "model": "claude-fable-5-2",
+      "direction": "input"
+    },
+    {
+      "item": "Claude Fable 5.2 — output tokens",
+      "unit": "per 1M output tokens",
+      "unit_price": 40.0,
+      "currency": "USD",
+      "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "retrieved_at": "2026-12-22",
+      "notes": "Standard first-party API pricing, global routing, no prompt caching.",
+      "model": "claude-fable-5-2",
+      "direction": "output"
+    },
+    {
+      "item": "Claude Opus 5.6 — input tokens",
+      "unit": "per 1M input tokens",
+      "unit_price": 4.0,
+      "currency": "USD",
+      "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "retrieved_at": "2026-12-22",
+      "notes": "Standard first-party API pricing, global routing, no prompt caching.",
+      "model": "claude-opus-5-6",
+      "direction": "input"
+    },
+    {
+      "item": "Claude Opus 5.6 — output tokens",
+      "unit": "per 1M output tokens",
+      "unit_price": 20.0,
+      "currency": "USD",
+      "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "retrieved_at": "2026-12-22",
+      "notes": "Standard first-party API pricing, global routing, no prompt caching.",
+      "model": "claude-opus-5-6",
+      "direction": "output"
+    },
+    {
+      "item": "Claude Sonnet 5.6 — input tokens",
+      "unit": "per 1M input tokens",
+      "unit_price": 2.0,
+      "currency": "USD",
+      "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "retrieved_at": "2026-12-22",
+      "notes": "Standard first-party API pricing, global routing, no prompt caching.",
+      "model": "claude-sonnet-5-6",
+      "direction": "input"
+    },
+    {
+      "item": "Claude Sonnet 5.6 — output tokens",
+      "unit": "per 1M output tokens",
+      "unit_price": 10.0,
+      "currency": "USD",
+      "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "retrieved_at": "2026-12-22",
+      "notes": "Standard first-party API pricing, global routing, no prompt caching.",
+      "model": "claude-sonnet-5-6",
+      "direction": "output"
+    },
+    {
+      "item": "Claude Haiku 5.5 (prompts up to 100,000 tokens) — input tokens",
+      "unit": "per 1M input tokens",
+      "unit_price": 0.1,
+      "currency": "USD",
+      "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "retrieved_at": "2026-12-22",
+      "notes": "Standard first-party API pricing, global routing, no prompt caching. Price depends on the prompt length of each request.",
+      "model": "claude-haiku-5-5",
+      "direction": "input",
+      "max_prompt_tokens": 100000
+    },
+    {
+      "item": "Claude Haiku 5.5 (prompts up to 100,000 tokens) — output tokens",
+      "unit": "per 1M output tokens",
+      "unit_price": 0.5,
+      "currency": "USD",
+      "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "retrieved_at": "2026-12-22",
+      "notes": "Standard first-party API pricing, global routing, no prompt caching. Price depends on the prompt length of each request.",
+      "model": "claude-haiku-5-5",
+      "direction": "output",
+      "max_prompt_tokens": 100000
+    },
+    {
+      "item": "Claude Haiku 5.5 (prompts over 100,000 tokens) — input tokens",
+      "unit": "per 1M input tokens",
+      "unit_price": 0.5,
+      "currency": "USD",
+      "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "retrieved_at": "2026-12-22",
+      "notes": "Standard first-party API pricing, global routing, no prompt caching. Price depends on the prompt length of each request.",
+      "model": "claude-haiku-5-5",
+      "direction": "input",
+      "min_prompt_tokens": 100001
+    },
+    {
+      "item": "Claude Haiku 5.5 (prompts over 100,000 tokens) — output tokens",
+      "unit": "per 1M output tokens",
+      "unit_price": 2.5,
+      "currency": "USD",
+      "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "retrieved_at": "2026-12-22",
+      "notes": "Standard first-party API pricing, global routing, no prompt caching. Price depends on the prompt length of each request.",
+      "model": "claude-haiku-5-5",
+      "direction": "output",
+      "min_prompt_tokens": 100001
+    },
+    {
       "item": "Claude Sonnet 5 — input tokens",
       "unit": "per 1M input tokens",
       "unit_price": 2.0,
       "currency": "USD",
       "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
-      "retrieved_at": "2026-08-22",
-      "notes": "Standard first-party API pricing, global routing, no prompt caching."
+      "retrieved_at": "2026-12-22",
+      "notes": "Standard first-party API pricing, global routing, no prompt caching.",
+      "model": "claude-sonnet-5",
+      "direction": "input"
     },
     {
       "item": "Claude Sonnet 5 — output tokens",
@@ -16,8 +132,10 @@
       "unit_price": 10.0,
       "currency": "USD",
       "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
-      "retrieved_at": "2026-08-22",
-      "notes": "Standard first-party API pricing, global routing."
+      "retrieved_at": "2026-12-22",
+      "notes": "Standard first-party API pricing, global routing.",
+      "model": "claude-sonnet-5",
+      "direction": "output"
     },
     {
       "item": "Claude Opus 5 — input tokens",
@@ -25,8 +143,10 @@
       "unit_price": 5.0,
       "currency": "USD",
       "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
-      "retrieved_at": "2026-08-22",
-      "notes": "Standard first-party API pricing, global routing, no fast mode."
+      "retrieved_at": "2026-12-22",
+      "notes": "Standard first-party API pricing, global routing, no fast mode.",
+      "model": "claude-opus-5",
+      "direction": "input"
     },
     {
       "item": "Claude Opus 5 — output tokens",
@@ -34,8 +154,10 @@
       "unit_price": 25.0,
       "currency": "USD",
       "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
-      "retrieved_at": "2026-08-22",
-      "notes": "Standard first-party API pricing, global routing."
+      "retrieved_at": "2026-12-22",
+      "notes": "Standard first-party API pricing, global routing.",
+      "model": "claude-opus-5",
+      "direction": "output"
     },
     {
       "item": "Claude Haiku 4.5 — input tokens",
@@ -43,8 +165,10 @@
       "unit_price": 1.0,
       "currency": "USD",
       "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
-      "retrieved_at": "2026-08-22",
-      "notes": "Standard first-party API pricing, global routing."
+      "retrieved_at": "2026-12-22",
+      "notes": "Standard first-party API pricing, global routing.",
+      "model": "claude-haiku-4-5",
+      "direction": "input"
     },
     {
       "item": "Claude Haiku 4.5 — output tokens",
@@ -52,8 +176,10 @@
       "unit_price": 5.0,
       "currency": "USD",
       "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
-      "retrieved_at": "2026-08-22",
-      "notes": "Standard first-party API pricing, global routing."
+      "retrieved_at": "2026-12-22",
+      "notes": "Standard first-party API pricing, global routing.",
+      "model": "claude-haiku-4-5",
+      "direction": "output"
     },
     {
       "item": "GPT-5.6 Terra — input tokens",
@@ -62,7 +188,9 @@
       "currency": "USD",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "retrieved_at": "2026-08-22",
-      "notes": "Standard tier, non-batch, non-cached."
+      "notes": "Standard tier, non-batch, non-cached.",
+      "model": "gpt-5.6-terra",
+      "direction": "input"
     },
     {
       "item": "GPT-5.6 Terra — output tokens",
@@ -71,7 +199,9 @@
       "currency": "USD",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "retrieved_at": "2026-08-22",
-      "notes": "Standard tier, non-batch."
+      "notes": "Standard tier, non-batch.",
+      "model": "gpt-5.6-terra",
+      "direction": "output"
     },
     {
       "item": "GPT-5.6 Luna — input tokens",
@@ -80,7 +210,9 @@
       "currency": "USD",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "retrieved_at": "2026-08-22",
-      "notes": "Cost-tier model in the GPT-5.6 family, standard, non-batch."
+      "notes": "Cost-tier model in the GPT-5.6 family, standard, non-batch.",
+      "model": "gpt-5.6-luna",
+      "direction": "input"
     },
     {
       "item": "GPT-5.6 Luna — output tokens",
@@ -89,7 +221,9 @@
       "currency": "USD",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "retrieved_at": "2026-08-22",
-      "notes": "Cost-tier model in the GPT-5.6 family, standard, non-batch."
+      "notes": "Cost-tier model in the GPT-5.6 family, standard, non-batch.",
+      "model": "gpt-5.6-luna",
+      "direction": "output"
     },
     {
       "item": "Gemini 3.5 Flash — input tokens",
@@ -98,7 +232,9 @@
       "currency": "USD",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "retrieved_at": "2026-08-22",
-      "notes": "Paid tier, text/image/video input."
+      "notes": "Paid tier, text/image/video input.",
+      "model": "gemini-3.5-flash",
+      "direction": "input"
     },
     {
       "item": "Gemini 3.5 Flash — output tokens",
@@ -107,7 +243,9 @@
       "currency": "USD",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "retrieved_at": "2026-08-22",
-      "notes": "Paid tier."
+      "notes": "Paid tier.",
+      "model": "gemini-3.5-flash",
+      "direction": "output"
     },
     {
       "item": "Managed vector store — storage",

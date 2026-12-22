@@ -1,0 +1,64 @@
+{
+  "intake": {
+    "job": "Triage insurance claims and draft a decision for an adjuster",
+    "harm": {
+      "who": "claimants",
+      "severity": "severe"
+    },
+    "side_effects": "reversible",
+    "runs_per_month": 4000,
+    "input_tokens_per_run": 15000,
+    "output_tokens_per_run": 1000,
+    "tokens_measured_on": "single_call",
+    "steps_known": true,
+    "rules_expressible_in_code": false,
+    "parallel_subtasks": 0,
+    "knowledge_pages": 200,
+    "knowledge_change": "monthly",
+    "latency": "within_24h",
+    "data_sensitivity": "regulated",
+    "residency": "eu",
+    "zero_retention_required": true,
+    "team_skills": "software",
+    "existing_cloud": "aws",
+    "external_systems": 2,
+    "budget_per_month_usd": null,
+    "value_per_accepted_usd": null,
+    "labelled_examples": 40,
+    "reads_outsider_content": false,
+    "acceptance_rate": null,
+    "review_minutes_per_run": null,
+    "review_cost_per_hour_usd": null
+  },
+  "expected": {
+    "shape": "two passes: one does the work, a second checks it",
+    "model": "claude-sonnet-5-6",
+    "route": "cloud platform regional endpoint",
+    "batch": false,
+    "gates": [
+      "human approval"
+    ]
+  },
+  "why": [
+    {
+      "expect": "cloud platform regional endpoint",
+      "evidenceId": "E30",
+      "reason": "The first-party API stores data in the US only."
+    },
+    {
+      "expect": "claude-sonnet-5-6",
+      "evidenceId": "E35",
+      "reason": "Zero retention excludes models that require 30-day retention."
+    },
+    {
+      "expect": "no batch",
+      "evidenceId": "E34",
+      "reason": "Batch keeps data for up to 29 days."
+    },
+    {
+      "expect": "human approval",
+      "evidenceId": "E21",
+      "reason": "Severe harm keeps a person in the loop."
+    }
+  ]
+}

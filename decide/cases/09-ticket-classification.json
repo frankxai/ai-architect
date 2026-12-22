@@ -1,0 +1,57 @@
+{
+  "intake": {
+    "job": "Label incoming support tickets with a category",
+    "harm": {
+      "who": "the support team",
+      "severity": "low"
+    },
+    "side_effects": "reversible",
+    "runs_per_month": 500000,
+    "input_tokens_per_run": 800,
+    "output_tokens_per_run": 50,
+    "tokens_measured_on": "single_call",
+    "steps_known": true,
+    "rules_expressible_in_code": false,
+    "parallel_subtasks": 0,
+    "knowledge_pages": 5,
+    "knowledge_change": "monthly",
+    "latency": "within_24h",
+    "data_sensitivity": "internal",
+    "residency": "any",
+    "zero_retention_required": false,
+    "team_skills": "software",
+    "existing_cloud": "cloudflare",
+    "external_systems": 1,
+    "budget_per_month_usd": null,
+    "value_per_accepted_usd": null,
+    "labelled_examples": 200,
+    "reads_outsider_content": false,
+    "acceptance_rate": null,
+    "review_minutes_per_run": null,
+    "review_cost_per_hour_usd": null
+  },
+  "expected": {
+    "shape": "single model call",
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "gates": [],
+    "evaluation": "automatic checks in code"
+  },
+  "why": [
+    {
+      "expect": "claude-haiku-5-5",
+      "evidenceId": "E25",
+      "reason": "Classification at high volume."
+    },
+    {
+      "expect": "batch",
+      "evidenceId": "E32",
+      "reason": "Work can wait, so half price applies."
+    },
+    {
+      "expect": "automatic checks in code",
+      "evidenceId": "E20",
+      "reason": "Labels can be compared exactly."
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Decision workbench - AI Architect</title>
+<style>
+/*BRIEF_CSS*/
+header{padding:1rem;border-bottom:1px solid var(--line)}
+header h1{font:600 1.25rem Georgia,"Times New Roman",serif;margin:0}
+header p{margin:.25rem 0 0;color:var(--mute);max-width:60rem}
+.layout{display:grid;grid-template-columns:minmax(0,22rem) minmax(0,1fr);align-items:start}
+form{padding:1rem;border-right:1px solid var(--line)}
+fieldset{border:0;border-top:1px solid var(--line);margin:1rem 0 0;padding:.5rem 0 0}
+fieldset:first-of-type{border-top:0;margin-top:0}
+legend{font-weight:600;padding:0 .25rem 0 0}
+label{display:block;margin:.65rem 0 0;font-size:.9rem}
+input,select,textarea,button{font:inherit;font-size:16px;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:.45rem .55rem}
+input,select,textarea{display:block;width:100%;margin-top:.2rem}
+button{cursor:pointer}
+button:hover{border-color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.output{padding:1rem 1.25rem 3rem;max-width:52rem}
+.actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
+#errors{background:var(--mark);border-radius:6px;padding:.6rem .8rem}
+[aria-invalid=true]{border:2px solid currentColor}
+.field-error{display:block;margin-top:.25rem;background:var(--mark);border-radius:4px;padding:.2rem .45rem}
+[hidden]{display:none!important}
+.jump{display:none}
+@media (max-width:760px){.jump{display:inline-block;margin-top:.5rem}.layout{grid-template-columns:minmax(0,1fr)}form{border-right:0;border-bottom:1px solid var(--line)}.output{padding:1rem}}
+@media print{form,.actions,header p{display:none}.layout{display:block}}
+</style>
+</head>
+<body>
+<header>
+<h1>Decision workbench</h1>
+<p>Answer the questions and read the brief. Fixed rules run in this page. No model is called and nothing leaves your browser. It cannot tell whether a model is good enough at your task: only your own tests can. Leave a number empty when you do not know it.</p>
+<a class="jump" href="#brief">Jump to the brief</a>
+</header>
+<div class="layout">
+<form id="form" autocomplete="off"></form>
+<main class="output">
+<div class="actions">
+<button type="button" id="md">Download Markdown</button>
+<button type="button" id="json">Download JSON</button>
+<button type="button" id="load">Load JSON</button>
+<input type="file" id="file" accept="application/json,.json" hidden>
+</div>
+<p id="errors" role="alert" hidden></p>
+<p id="status" role="status" hidden></p>
+<article class="brief" id="brief"></article>
+<noscript><p>This page needs JavaScript. Without it, run node decide/cli.mjs intake.json.</p></noscript>
+</main>
+</div>
+<script type="module">
+/*SCRIPT*/
+</script>
+</body>
+</html>

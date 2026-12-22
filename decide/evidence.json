@@ -1,0 +1,381 @@
+{
+  "schema": "ai-architect.decide-evidence.v1",
+  "evidence": [
+    {
+      "id": "E01",
+      "claim": "Start with the simplest design and add complexity only when needed.",
+      "quote": "we recommend finding the simplest solution possible, and only increasing complexity when needed",
+      "source_url": "https://www.anthropic.com/research/building-effective-agents",
+      "retrieved_at": "2026-12-22",
+      "review_by": "2027-06-22"
+    },
+    {
+      "id": "E02",
+      "claim": "Some problems need no agentic system.",
+      "quote": "This might mean not building agentic systems at all.",
+      "source_url": "https://www.anthropic.com/research/building-effective-agents",
+      "retrieved_at": "2026-12-22",
+      "review_by": "2027-06-22"
+    },
+    {
+      "id": "E03",
+      "claim": "A single well-fed model call is enough for many applications.",
+      "quote": "optimizing single LLM calls with retrieval and in-context examples is usually enough",
+      "source_url": "https://www.anthropic.com/research/building-effective-agents",
+      "retrieved_at": "2026-12-22",
+      "review_by": "2027-06-22"
+    },
+    {
+      "id": "E04",
+      "claim": "Agents fit problems whose number of steps cannot be predicted.",
+      "quote": "Agents can be used for open-ended problems where it’s difficult or impossible to predict the required number of steps",
+      "source_url": "https://www.anthropic.com/research/building-effective-agents",
+      "retrieved_at": "2026-12-22",
+      "review_by": "2027-06-22"
+    },
+    {
+      "id": "E05",
+      "claim": "Predefined code paths suit well-defined tasks.",
+      "quote": "workflows offer predictability and consistency for well-defined tasks",
+      "source_url": "https://www.anthropic.com/research/building-effective-agents",
+      "retrieved_at": "2026-12-22",
+      "review_by": "2027-06-22"
+    },
+    {
+      "id": "E06",
+      "claim": "A second model that evaluates the first helps when evaluation criteria are clear.",
+      "quote": "This workflow is particularly effective when we have clear evaluation criteria",
+      "source_url": "https://www.anthropic.com/research/building-effective-agents",
+      "retrieved_at": "2026-12-22",
+      "review_by": "2027-06-22"
+    },
+    {
+      "id": "E07",
+      "claim": "Agent autonomy raises cost and lets errors compound, so test and add guardrails.",
+      "quote": "The autonomous nature of agents means higher costs, and the potential for compounding errors.",
+      "source_url": "https://www.anthropic.com/research/building-effective-agents",
+      "retrieved_at": "2026-12-22",
+      "review_by": "2027-06-22"
+    },
+    {
+      "id": "E08",
+      "claim": "In Anthropic data, agents used about 4x and multi-agent systems about 15x the tokens of chat.",
+      "quote": "agents typically use about 4× more tokens than chat interactions, and multi-agent systems use about 15× more tokens than chats",
+      "source_url": "https://www.anthropic.com/research/multi-agent-research-system",
+      "retrieved_at": "2026-12-22",
+      "review_by": "2027-06-22"
+    },
+    {
+      "id": "E09",
+      "claim": "Multi-agent systems need tasks valuable enough to pay for the extra tokens.",
+      "quote": "multi-agent systems require tasks where the value of the task is high enough to pay for the increased performance",
+      "source_url": "https://www.anthropic.com/research/multi-agent-research-system",
+      "retrieved_at": "2026-12-22",
+      "review_by": "2027-06-22"
+    },
+    {
+      "id": "E10",
+      "claim": "Multi-agent research excels at breadth-first queries with independent directions.",
+      "quote": "excel especially for breadth-first queries that involve pursuing multiple independent directions simultaneously",
+      "source_url": "https://www.anthropic.com/research/multi-agent-research-system",
+      "retrieved_at": "2026-12-22",
+      "review_by": "2027-06-22"
+    },
+    {
+      "id": "E11",
+      "claim": "Shared context or many dependencies between agents are a poor fit for multi-agent systems.",
+      "quote": "require all agents to share the same context or involve many dependencies between agents are not a good fit for multi-agent systems today",
+      "source_url": "https://www.anthropic.com/research/multi-agent-research-system",
+      "retrieved_at": "2026-12-22",
+      "review_by": "2027-06-22"
+    },
+    {
+      "id": "E12",
+      "claim": "A knowledge base under about 500 pages can go straight into the prompt without retrieval.",
+      "quote": "If your knowledge base is smaller than 200,000 tokens (about 500 pages of material), you can just include the entire knowledge base in the prompt",
+      "source_url": "https://www.anthropic.com/research/contextual-retrieval",
+      "retrieved_at": "2026-12-22",
+      "review_by": "2027-06-22"
+    },
+    {
+      "id": "E13",
+      "claim": "Context is a finite resource; load data when needed through references.",
+      "quote": "maintain lightweight identifiers (file paths, stored queries, web links, etc.) and use these references to dynamically load data into context at runtime using tools",
+      "source_url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+      "retrieved_at": "2026-12-22",
+      "review_by": "2027-06-22"
+    },
+    {
+      "id": "E14",
+      "claim": "Agents keep long-running state in notes outside the context window.",
+      "quote": "the agent regularly writes notes persisted to memory outside of the context window",
+      "source_url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+      "retrieved_at": "2026-12-22",
+      "review_by": "2027-06-22"
+    },
+    {
+      "id": "E15",
+      "claim": "Too many or overlapping tools distract agents.",
+      "quote": "Too many tools or overlapping tools can also distract agents from pursuing efficient strategies.",
+      "source_url": "https://www.anthropic.com/research/writing-tools-for-agents",
+      "retrieved_at": "2026-12-22",
+      "review_by": "2027-06-22"
+    },
+    {
+      "id": "E16",
+      "claim": "Loading every tool definition up front slows agents and raises cost.",
+      "quote": "loading all tool definitions upfront and passing intermediate results through the context window slows down agents and increases costs",
+      "source_url": "https://www.anthropic.com/research/code-execution-with-mcp",
+      "retrieved_at": "2026-12-22",
+      "review_by": "2027-06-22"
+    },
+    {
+      "id": "E17",
+      "claim": "A skill is loaded in levels, so a written procedure costs little context until used.",
+      "quote": "This metadata is the first level of progressive disclosure",
+      "source_url": "https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills",
+      "retrieved_at": "2026-12-22",
+      "review_by": "2027-06-22"
+    },
+    {
+      "id": "E18",
+      "claim": "Install skills only from trusted sources.",
+      "quote": "We recommend installing skills only from trusted sources.",
+      "source_url": "https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills",
+      "retrieved_at": "2026-12-22",
+      "review_by": "2027-06-22"
+    },
+    {
+      "id": "E19",
+      "claim": "20 to 50 tasks taken from real failures are a good first eval set.",
+      "quote": "20-50 simple tasks drawn from real failures is a great start",
+      "source_url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+      "retrieved_at": "2026-12-22",
+      "review_by": "2027-06-22"
+    },
+    {
+      "id": "E20",
+      "claim": "Prefer deterministic graders, use model graders only where needed, and add human checks.",
+      "quote": "We recommend choosing deterministic graders where possible, LLM graders where necessary or for additional flexibility, and using human graders judiciously",
+      "source_url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+      "retrieved_at": "2026-12-22",
+      "review_by": "2027-06-22"
+    },
+    {
+      "id": "E21",
+      "claim": "The MCP specification says a human should be able to deny tool invocations.",
+      "quote": "be a human in the loop with the ability to deny tool invocations.",
+      "source_url": "https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/main/docs/specification/2025-11-25/server/tools.mdx",
+      "retrieved_at": "2026-12-22",
+      "review_by": "2027-06-22"
+    },
+    {
+      "id": "E22",
+      "claim": "The Agent SDK runs the agent loop in a process you operate.",
+      "quote": "in a process you operate",
+      "source_url": "https://code.claude.com/docs/en/agent-sdk/overview.md",
+      "retrieved_at": "2026-12-22",
+      "review_by": "2027-03-22"
+    },
+    {
+      "id": "E23",
+      "claim": "Claude Managed Agents is a hosted harness for long-running and asynchronous work.",
+      "quote": "Pre-built, configurable agent harness that runs in managed infrastructure. Best for long-running tasks and asynchronous work.",
+      "source_url": "https://platform.claude.com/docs/en/managed-agents/overview.md",
+      "retrieved_at": "2026-12-22",
+      "review_by": "2027-03-22"
+    },
+    {
+      "id": "E24",
+      "claim": "Claude Managed Agents is in beta.",
+      "quote": "Claude Managed Agents is in beta.",
+      "source_url": "https://platform.claude.com/docs/en/managed-agents/overview.md",
+      "retrieved_at": "2026-12-22",
+      "review_by": "2027-03-22"
+    },
+    {
+      "id": "E25",
+      "claim": "Haiku 5.5 is positioned for high-volume classification, extraction and routing.",
+      "quote": "For high-volume, latency-sensitive tasks such as classification, extraction, and routing",
+      "source_url": "https://platform.claude.com/docs/en/models/overview.md",
+      "retrieved_at": "2026-12-22",
+      "review_by": "2027-03-22"
+    },
+    {
+      "id": "E26",
+      "claim": "Sonnet 5.6 is positioned as the balance of speed and intelligence.",
+      "quote": "The best combination of speed and intelligence",
+      "source_url": "https://platform.claude.com/docs/en/models/overview.md",
+      "retrieved_at": "2026-12-22",
+      "review_by": "2027-03-22"
+    },
+    {
+      "id": "E27",
+      "claim": "Anthropic suggests starting with Opus 5.6 for most workloads.",
+      "quote": "for most workloads",
+      "source_url": "https://platform.claude.com/docs/en/models/overview.md",
+      "retrieved_at": "2026-12-22",
+      "review_by": "2027-03-22"
+    },
+    {
+      "id": "E28",
+      "claim": "Fable 5.2 is for demanding work, or when evals on Opus 5.6 still fall short.",
+      "quote": "or when your evals on Claude Opus 5.6 at higher effort still fall short",
+      "source_url": "https://platform.claude.com/docs/en/models/overview.md",
+      "retrieved_at": "2026-12-22",
+      "review_by": "2027-03-22"
+    },
+    {
+      "id": "E29",
+      "claim": "Amazon Bedrock has regional endpoints with guaranteed data routing.",
+      "quote": "regional endpoints (guaranteed data routing)",
+      "source_url": "https://platform.claude.com/docs/en/models/overview.md",
+      "retrieved_at": "2026-12-22",
+      "review_by": "2027-03-22"
+    },
+    {
+      "id": "E30",
+      "claim": "On the first-party API, inference is global or US only and data at rest is US only.",
+      "quote": "Currently, `\"us\"` is the only available workspace geo.",
+      "source_url": "https://platform.claude.com/docs/en/manage-claude/data-residency.md",
+      "retrieved_at": "2026-12-22",
+      "review_by": "2027-03-22"
+    },
+    {
+      "id": "E31",
+      "claim": "US-only inference costs 1.1x the standard token price.",
+      "quote": "is priced at 1.1x the standard rate across all token pricing categories",
+      "source_url": "https://platform.claude.com/docs/en/manage-claude/data-residency.md",
+      "retrieved_at": "2026-12-22",
+      "review_by": "2027-03-22"
+    },
+    {
+      "id": "E32",
+      "claim": "Batch processing is half price for work that can wait.",
+      "quote": "The Batch API allows asynchronous processing of large volumes of requests with a 50 percent discount on both input and output tokens.",
+      "source_url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+      "retrieved_at": "2026-12-22",
+      "review_by": "2027-03-22"
+    },
+    {
+      "id": "E33",
+      "claim": "Batches can take up to 24 hours.",
+      "quote": "Batches expire if processing does not complete within 24 hours.",
+      "source_url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing.md",
+      "retrieved_at": "2026-12-22",
+      "review_by": "2027-03-22"
+    },
+    {
+      "id": "E34",
+      "claim": "Batch data is stored for up to 29 days, so it does not meet zero data retention.",
+      "quote": "Batch processing stores request and response data for up to 29 days after batch creation.",
+      "source_url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing.md",
+      "retrieved_at": "2026-12-22",
+      "review_by": "2027-03-22"
+    },
+    {
+      "id": "E35",
+      "claim": "Some models, including Opus 5.6 and Fable 5.2, require 30-day data retention.",
+      "quote": "Covered Models require 30-day data retention unless your organization qualifies to use them with zero data retention.",
+      "source_url": "https://platform.claude.com/docs/en/manage-claude/api-and-data-retention.md",
+      "retrieved_at": "2026-12-22",
+      "review_by": "2027-03-22"
+    },
+    {
+      "id": "E36",
+      "claim": "Managed Agents is not eligible for zero data retention, with a self-hosted exception.",
+      "quote": "Not eligible for ZDR, except for self-hosted Managed Agents under Legacy ZDR.",
+      "source_url": "https://platform.claude.com/docs/en/manage-claude/api-and-data-retention.md",
+      "retrieved_at": "2026-12-22",
+      "review_by": "2027-03-22"
+    },
+    {
+      "id": "E37",
+      "claim": "Prompt caching pays for itself after one read within five minutes.",
+      "quote": "The 5-minute cache saves money after one read, and the 1-hour cache after two.",
+      "source_url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+      "retrieved_at": "2026-12-22",
+      "review_by": "2027-03-22"
+    },
+    {
+      "id": "E38",
+      "claim": "Token counting is free, so measure tokens before estimating cost.",
+      "quote": "Token counting is **free to use**",
+      "source_url": "https://platform.claude.com/docs/en/build-with-claude/token-counting.md",
+      "retrieved_at": "2026-12-22",
+      "review_by": "2027-03-22"
+    },
+    {
+      "id": "E39",
+      "claim": "Claude on Google Cloud offers regional endpoints.",
+      "quote": "offers global, multi-region, and regional endpoints",
+      "source_url": "https://platform.claude.com/docs/en/models/overview.md",
+      "retrieved_at": "2026-12-22",
+      "review_by": "2027-03-22"
+    },
+    {
+      "id": "E40",
+      "claim": "Start with direct API calls before adding a framework.",
+      "quote": "We suggest that developers start by using LLM APIs directly",
+      "source_url": "https://www.anthropic.com/research/building-effective-agents",
+      "retrieved_at": "2026-12-22",
+      "review_by": "2027-06-22"
+    },
+    {
+      "id": "E41",
+      "claim": "Independent subtasks with known steps can run as parallel calls.",
+      "quote": "Parallelization is effective when the divided subtasks can be parallelized for speed",
+      "source_url": "https://www.anthropic.com/research/building-effective-agents",
+      "retrieved_at": "2026-12-22",
+      "review_by": "2027-06-22"
+    },
+    {
+      "id": "E42",
+      "claim": "Current Claude models have a 1M token context window.",
+      "quote": "| 1M tokens | 1M tokens | 1M tokens | 1M tokens |",
+      "source_url": "https://platform.claude.com/docs/en/models/overview.md",
+      "retrieved_at": "2026-12-22",
+      "review_by": "2027-03-22"
+    },
+    {
+      "id": "E43",
+      "claim": "Batch processing is not eligible under HIPAA readiness or zero data retention.",
+      "quote": "| `/v1/messages/batches` | No | No | 29-day retention; async storage required.",
+      "source_url": "https://platform.claude.com/docs/en/manage-claude/api-and-data-retention.md",
+      "retrieved_at": "2026-12-22",
+      "review_by": "2027-03-22"
+    },
+    {
+      "id": "E44",
+      "claim": "Health data needs a signed agreement (BAA) and a HIPAA-enabled organisation.",
+      "quote": "With a signed BAA and a HIPAA-enabled organization, you can use supported API features to process PHI",
+      "source_url": "https://platform.claude.com/docs/en/manage-claude/api-and-data-retention.md",
+      "retrieved_at": "2026-12-22",
+      "review_by": "2027-03-22"
+    },
+    {
+      "id": "E45",
+      "claim": "Anthropic publishes a list price for each model.",
+      "quote": "The following table shows pricing for all Claude models:",
+      "source_url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+      "retrieved_at": "2026-12-22",
+      "review_by": "2027-03-22"
+    },
+    {
+      "id": "E46",
+      "claim": "Content from third parties can carry instructions aimed at the model.",
+      "quote": "Indirect prompt injection, where the user is trusted but Claude processes third-party content (webpages, emails, documents, tool results) that contains adversarial instructions.",
+      "source_url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
+      "retrieved_at": "2026-12-22",
+      "review_by": "2027-03-22"
+    },
+    {
+      "id": "E47",
+      "claim": "Limit what the model can reach and do, so a successful injection does little damage.",
+      "quote": "Apply the principle of least privilege so that a successful injection can do minimal damage",
+      "source_url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
+      "retrieved_at": "2026-12-22",
+      "review_by": "2027-03-22"
+    }
+  ]
+}

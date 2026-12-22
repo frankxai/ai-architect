@@ -1,0 +1,64 @@
+{
+  "intake": {
+    "job": "Investigate refund requests and issue refunds",
+    "harm": {
+      "who": "customers and the company",
+      "severity": "severe"
+    },
+    "side_effects": "irreversible",
+    "runs_per_month": 500,
+    "input_tokens_per_run": 8000,
+    "output_tokens_per_run": 1500,
+    "tokens_measured_on": "single_call",
+    "steps_known": false,
+    "rules_expressible_in_code": false,
+    "parallel_subtasks": 0,
+    "knowledge_pages": 20,
+    "knowledge_change": "monthly",
+    "latency": "minutes",
+    "data_sensitivity": "personal",
+    "residency": "any",
+    "zero_retention_required": false,
+    "team_skills": "software",
+    "existing_cloud": "gcp",
+    "external_systems": 3,
+    "budget_per_month_usd": null,
+    "value_per_accepted_usd": null,
+    "labelled_examples": 0,
+    "reads_outsider_content": false,
+    "acceptance_rate": null,
+    "review_minutes_per_run": null,
+    "review_cost_per_hour_usd": null
+  },
+  "expected": {
+    "shape": "two passes: one does the work, a second checks it",
+    "model": "claude-opus-5-6",
+    "gates": [
+      "human approval"
+    ],
+    "evaluation": "collect real failures first",
+    "tools": "shared connectors"
+  },
+  "why": [
+    {
+      "expect": "human approval",
+      "evidenceId": "E21",
+      "reason": "An irreversible payment needs a person able to deny the call."
+    },
+    {
+      "expect": "two passes: one does the work, a second checks it",
+      "evidenceId": "E06",
+      "reason": "Refund criteria can be checked by a second pass."
+    },
+    {
+      "expect": "collect real failures first",
+      "evidenceId": "E19",
+      "reason": "There are no labelled examples yet."
+    },
+    {
+      "expect": "claude-opus-5-6",
+      "evidenceId": "E27",
+      "reason": "Unknown step count and severe harm: start with the general recommendation."
+    }
+  ]
+}
