@@ -1,0 +1,80 @@
+{
+  "name": "Applied AI Architect 2027 Executive Dossier",
+  "version": "1.0.0",
+  "author": "Codex",
+  "created": "2026-12-27",
+  "review": "Local work sample. Independent and visual review pending. Unpublished.",
+  "sources": [
+    "OpenAI Amsterdam Large Enterprise posting",
+    "TRUTH.md section 5 (18 and 19 October 2026)",
+    "methodology-v4",
+    "codex-squads/*/evals/smoke.json",
+    "codex-squads/github-official-sources.json",
+    "GitHub repository API, 2026-12-27, 19 public readings",
+    "@fontsource 6.0.0 Latin WOFF2 with embedded OFL notices"
+  ],
+  "entry": "worker.mjs",
+  "format": "Worker ESM",
+  "methods": [
+    "GET",
+    "HEAD"
+  ],
+  "headers": {
+    "cache-control": "public, max-age=300",
+    "content-security-policy": "default-src 'none'; script-src 'sha256-UKhZCMluBW9XrRL5erNboyUjaC0GxKECpsKpBW0Hpc0='; style-src 'sha256-0kH8a+e8jzkAIGGLsRQKGxkBGZkTwJ0B097Kjb6OIkU='; font-src data:; base-uri 'none'; form-action 'none'",
+    "referrer-policy": "no-referrer",
+    "x-content-type-options": "nosniff"
+  },
+  "routes": {
+    "/": {
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 150475,
+      "sha256": "6e74b9cfe0ba438c31a1f29ecef6a264d1b1e6062c08597220504366f3ef4da4"
+    },
+    "/index.html": {
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 150475,
+      "sha256": "6e74b9cfe0ba438c31a1f29ecef6a264d1b1e6062c08597220504366f3ef4da4"
+    },
+    "/llms.txt": {
+      "status": 200,
+      "contentType": "text/plain; charset=utf-8",
+      "bytes": 493,
+      "sha256": "6145a51777abcbc7769ef28b4365471434e58b6817daae593ae975a3595cadb2"
+    },
+    "/.well-known/agent-card.json": {
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "bytes": 242,
+      "sha256": "c05783a404f80dc819cec9fa18612e35c08128eb8acf4188d8702d4a1789d088"
+    }
+  },
+  "errors": {
+    "404": "Unknown GET or HEAD path",
+    "405": "Other methods, Allow: GET, HEAD",
+    "headers": {
+      "Cache-Control": "no-store",
+      "Content-Type": "text/plain; charset=utf-8"
+    }
+  },
+  "sites": {
+    "source": ".openai/hosting.json",
+    "template": {
+      "project_id": "<assign-on-first-publish>",
+      "d1": null,
+      "r2": null
+    },
+    "contract": "Use the assigned project_id. Omit static for Worker ESM. No bindings required.",
+    "copy": {
+      "worker.mjs": "dist/server/index.js",
+      ".openai/hosting.json": "dist/.openai/hosting.json"
+    }
+  },
+  "sha256": {
+    "index.html": "6e74b9cfe0ba438c31a1f29ecef6a264d1b1e6062c08597220504366f3ef4da4",
+    "worker.mjs": "f0c2c9ed2d3d1835dcd543e04a49c17dfda2f1a3d2d850a63b8a9c9b4fab2ed1",
+    "DEPLOY-CHATGPT-SITES.md": "d63a66a9c9b84458a748a878adbea180e363d0609af84c672d1b6c19c0e6e0ac"
+  }
+}

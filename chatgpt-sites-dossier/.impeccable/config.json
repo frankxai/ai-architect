@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-27T03:16:15.773Z",
+        "reason": "Dossier brief: Inter is the specified body face in the shared portal type system."
+      },
+      {
+        "rule": "overused-font",
+        "value": "instrument serif",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-27T03:16:15.899Z",
+        "reason": "Dossier brief: Instrument Serif is the specified display option used by the shared portal."
+      }
+    ]
+  }
+}

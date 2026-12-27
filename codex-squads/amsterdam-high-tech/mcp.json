@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "openaiDeveloperDocs": {
+      "type": "http",
+      "url": "https://developers.openai.com/mcp"
+    },
+    "revisions-readonly": {
+      "type": "stdio",
+      "command": "${MCP_PYTHON}",
+      "args": [
+        "-B",
+        "-P",
+        "${SQUAD_CASE_READER}",
+        "amsterdam-high-tech"
+      ]
+    }
+  }
+}
